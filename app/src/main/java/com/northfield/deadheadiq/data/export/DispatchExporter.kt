@@ -9,6 +9,7 @@ import com.northfield.deadheadiq.data.local.LoadQuoteEntity
 import com.northfield.deadheadiq.data.local.TruckProfileEntity
 import com.northfield.deadheadiq.domain.CsvSanitizer
 import com.northfield.deadheadiq.domain.IftaQuarterSummary
+import com.northfield.deadheadiq.domain.IftaStateSpreadRow
 import com.northfield.deadheadiq.domain.IftaTaxEngine
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -136,7 +137,7 @@ class DispatchExporter(private val context: Context) {
     private fun drawAccountantPage(
         canvas: android.graphics.Canvas,
         summary: IftaQuarterSummary,
-        rows: List<com.northfield.deadheadiq.domain.IftaStateRow>,
+        rows: List<IftaStateSpreadRow>,
         quotes: List<LoadQuoteEntity>,
         isFirstPage: Boolean,
         isLastPage: Boolean,
