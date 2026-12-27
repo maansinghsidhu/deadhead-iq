@@ -1,0 +1,11 @@
+Pare de adivinhar sua margem de lucro em quilômetros vazios. DeadheadIQ é o aplicativo essencial para caminhoneiros autônomos calcularem taxa por milha (RPM) e imposto IFTA.
+
+DESTAQUES:
+- Motor RPM Completo: Calcula o lucro líquido por milha considerando quilômetros vazios, carregados, preço do diesel e despesas fixas.
+- Tacômetro de Lucro em Arco: Visualiza ponto de equilíbrio CPM vs RPM oferecido com solução de contraproposta.
+- Livro IFTA Offline: Acompanhe milhas estaduais e galões de combustível sem conexão.
+- Widget na Tela Inicial: RPM rolling de 7 dias e piso de equilíbrio.
+
+RECURSOS PRO:
+- Escáner Gemini 2.5 Flash: Lê PDFs de confirmação de carga e recibos de diesel instantaneamente.
+- Sincronização em Nuvem e relatórios PDF+CSV para contador.

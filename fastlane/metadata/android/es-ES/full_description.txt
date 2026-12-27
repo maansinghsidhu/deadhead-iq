@@ -1,0 +1,11 @@
+Deja de adivinar tu margen de ganancia en millas vacías. DeadheadIQ es la calculadora de tarifas por milla (RPM) y combustible esencial para camioneros independientes y despachadores.
+
+CARACTERÍSTICAS PRINCIPALES:
+- Motor RPM Todo en Uno: Calcula la ganancia neta real por milla factoring millas de retorno, precio del diésel y gastos generales.
+- Tacómetro de Ganancias de Arco Dividido: Visualiza el CPM de equilibrio frente al RPM ofrecido con solucionador de contraoferta.
+- Libro Mayor IFTA Offline: Registra millas estatales y compras de combustible sin necesidad de internet.
+- Widget de Pantalla de Inicio: RPM móvil de 7 días y umbral de equilibrio de un vistazo.
+
+FUNCIONES PRO:
+- Escáner Gemini 2.5 Flash: Analiza PDFs de confirmación de tarifas y recibos de combustible en segundos.
+- Sincronización Cloud y Exportación CSV/PDF lista para contadores.

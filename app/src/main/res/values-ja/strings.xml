@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">DeadheadIQ</string>
+    <string name="widget_name">DeadheadIQ RPM ゲージ</string>
+    <string name="shortcut_new_load_short">新規積荷</string>
+    <string name="shortcut_new_load_long">積荷 RPM 計算機</string>
+    <string name="shortcut_log_fuel_short">燃料記録</string>
+    <string name="shortcut_log_fuel_long">IFTA 燃料スタンド記録</string>
+    <string name="nav_dispatch">ディスパッチ</string>
+    <string name="nav_ifta">IFTA</string>
+    <string name="nav_loads">積荷一覧</string>
+    <string name="nav_settings">トラック &amp; Pro</string>
+    <string name="save_load_cta">積荷見積もりを保存</string>
+    <string name="log_fuel_cta">燃料給油を記録</string>
+    <string name="export_csv_cta">CSV エクスポート</string>
+</resources>

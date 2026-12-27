@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">DeadheadIQ</string>
+    <string name="widget_name">DeadheadIQ RPM Tacho</string>
+    <string name="shortcut_new_load_short">Neue Ladung</string>
+    <string name="shortcut_new_load_long">Fracht RPM Rechner</string>
+    <string name="shortcut_log_fuel_short">Kraftstoff</string>
+    <string name="shortcut_log_fuel_long">IFTA Tankstopp erfassen</string>
+    <string name="nav_dispatch">Disposition</string>
+    <string name="nav_ifta">IFTA</string>
+    <string name="nav_loads">Ladungen</string>
+    <string name="nav_settings">Lkw &amp; Pro</string>
+    <string name="save_load_cta">Frachtangebot speichern</string>
+    <string name="log_fuel_cta">Tankstopp protokollieren</string>
+    <string name="export_csv_cta">CSV exportieren</string>
+</resources>

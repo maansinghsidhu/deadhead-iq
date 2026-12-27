@@ -1,0 +1,1 @@
+Rilascio iniziale: Calcolatore RPM, tachimetro del profitto, registro IFTA offline e scanner Gemini 2.5 Flash.

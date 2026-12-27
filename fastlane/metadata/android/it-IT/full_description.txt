@@ -1,0 +1,11 @@
+Smetti di indovinare il tuo margine di profitto sui chilometri a vuoto. DeadheadIQ è il calcolatore di tariffa per miglio (RPM) essenziale per autotrasportatori indipendenti.
+
+CARATTERISTICHE PRINCIPALI:
+- Motore RPM Tutto-Incluso: Calcola il profitto netto reale per miglio includendo miglia a vuoto e cariche, prezzo del gasseolio e spese fisse.
+- Tachimetro del Profitto ad Arco: Visualizza la soglia di pareggio CPM rispetto all'RPM offerto con risolutore di controfferta.
+- Registro Carburante IFTA Offline: Traccia miglia statali e acquisti di carburante senza connessione.
+- Widget Home Screen: RPM mobile a 7 giorni e soglia di pareggio a colpo d'occhio.
+
+FUNZIONI PRO:
+- Scanner Gemini 2.5 Flash: Analizza PDF di conferma carico e ricevute in dati strutturati.
+- Sincronizzazione Cloud e bundle PDF+CSV per commercialista.

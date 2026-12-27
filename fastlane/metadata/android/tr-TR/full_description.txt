@@ -1,0 +1,11 @@
+Boş dönüş kilometrelerindeki kâr marjınızı tahmin etmeye son verin. DeadheadIQ, bağımsız kamyon şoförleri ve nakliyeciler için temel mil başına oran (RPM) ve yakıt vergisi hesaplayıcısıdır.
+
+ÖZELLİKLER:
+- Gerçek Her Şey Dahil RPM Motoru: Boş mil, dolu mil, dizel fiyatı ve sabit giderleri hesaba katarak gerçek net kârı hesaplar.
+- Bölünmüş Yaylı Kâr Takometresi: Başabaş CPM'yi teklif edilen RPM ile görselleştirir.
+- Çevrimdışı IFTA Yakıt Defteri: İnternet gerektirmeden eyalet bazında kilometre ve yakıt alımlarını takip edin.
+- Ana Ekran Widget'ı: 7 günlük kayan RPM ve başabaş sınırı bir bakışta.
+
+PRO ÖZELLİKLER:
+- Gemini 2.5 Flash Tarayıcı: Navlun onay PDF'lerini ve fişleri anında yapılandırılmış verilere dönüştürür.
+- Bulut Yedekleme ve Muhasebeci Hazır PDF+CSV Raporları.

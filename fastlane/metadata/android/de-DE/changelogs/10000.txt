@@ -1,0 +1,1 @@
+Erste Version: True All-In RPM Rechner, Profit-Tacho, IFTA-Ledger und Gemini 2.5 Flash Belegscanner.

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">DeadheadIQ</string>
+    <string name="widget_name">مقياس أرباح الشحن DeadheadIQ</string>
+    <string name="shortcut_new_load_short">حملة جديدة</string>
+    <string name="shortcut_new_load_long">حاسبة معدل الإيرادات لكل ميل</string>
+    <string name="shortcut_log_fuel_short">تسجيل الوقود</string>
+    <string name="shortcut_log_fuel_long">تسجيل محطة وقود IFTA</string>
+    <string name="nav_dispatch">الإرسال</string>
+    <string name="nav_ifta">ضريبة IFTA</string>
+    <string name="nav_loads">الشحنات</string>
+    <string name="nav_settings">الشاحنة و Pro</string>
+    <string name="save_load_cta">حفظ عرض الشحن</string>
+    <string name="log_fuel_cta">تسجيل محطة الوقود</string>
+    <string name="export_csv_cta">تصدير CSV</string>
+</resources>

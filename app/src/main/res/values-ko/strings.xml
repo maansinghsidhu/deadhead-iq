@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">DeadheadIQ</string>
+    <string name="widget_name">DeadheadIQ RPM 게이지</string>
+    <string name="shortcut_new_load_short">새 화물</string>
+    <string name="shortcut_new_load_long">화물 RPM 계산기</string>
+    <string name="shortcut_log_fuel_short">연료 기록</string>
+    <string name="shortcut_log_fuel_long">IFTA 주유소 기록</string>
+    <string name="nav_dispatch">배차</string>
+    <string name="nav_ifta">IFTA</string>
+    <string name="nav_loads">화물</string>
+    <string name="nav_settings">트럭 &amp; Pro</string>
+    <string name="save_load_cta">화물 견적 저장</string>
+    <string name="log_fuel_cta">주유 기록 저장</string>
+    <string name="export_csv_cta">CSV 내보내기</string>
+</resources>

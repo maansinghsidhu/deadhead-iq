@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">DeadheadIQ</string>
+    <string name="widget_name">DeadheadIQ RPM Gauge</string>
+    <string name="shortcut_new_load_short">Nova Carga</string>
+    <string name="shortcut_new_load_long">Calculadora RPM Carga</string>
+    <string name="shortcut_log_fuel_short">Registar Combustível</string>
+    <string name="shortcut_log_fuel_long">Registar Parada IFTA</string>
+    <string name="nav_dispatch">Despacho</string>
+    <string name="nav_ifta">IFTA</string>
+    <string name="nav_loads">Cargas</string>
+    <string name="nav_settings">Caminhão e Pro</string>
+    <string name="save_load_cta">Salvar Cotação de Carga</string>
+    <string name="log_fuel_cta">Registrar Parada de Combustível</string>
+    <string name="export_csv_cta">Exportar CSV</string>
+</resources>

@@ -1,0 +1,1 @@
+Initial release: True All-In RPM calculator, split-arc profit tachometer, offline IFTA state fuel ledger, glance widget, and Gemini 2.5 Flash rate-con scanner.

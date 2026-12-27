@@ -1,0 +1,11 @@
+Schätzen Sie Ihre Gewinnmarge auf Leerfahrten nicht länger nur. DeadheadIQ ist der ultimative Rate-per-Mile (RPM) und Kraftstoffrechner für unabhängige Frachtführer.
+
+HAUPTMERKMALE:
+- True All-In RPM Engine: Berechnet den tatsächlichen Nettogewinn pro Meile unter Berücksichtigung von Leer- und Beladen-Meilen, Dieselpreis und Fixkosten.
+- Split-Arc Profit Tacho: Visualisiert Break-Even CPM vs. gebotenes RPM mit Frachtbrief-Gegenangebot-Löser.
+- Offline IFTA Kraftstoff-Ledger: Verfolgen Sie bundesstaatliche Meilen und Tankstopps ohne Internet.
+- Startbildschirm-Widget: 7-Tage-Gleit-RPM auf einen Blick.
+
+PRO-FUNKTIONEN:
+- Gemini 2.5 Flash Scanner: Wandelt Frachtbestätigungs-PDFs und Tankquittungen in strukturierte Daten um.
+- Cloud-Backup und steuerfertiges CSV/PDF-Bundle.

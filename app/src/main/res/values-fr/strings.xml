@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">DeadheadIQ</string>
+    <string name="widget_name">Jauge RPM DeadheadIQ</string>
+    <string name="shortcut_new_load_short">Nouvelle Charge</string>
+    <string name="shortcut_new_load_long">Calculateur RPM Charge</string>
+    <string name="shortcut_log_fuel_short">Carburant</string>
+    <string name="shortcut_log_fuel_long">Enregistrer Arrêt IFTA</string>
+    <string name="nav_dispatch">Répartition</string>
+    <string name="nav_ifta">IFTA</string>
+    <string name="nav_loads">Charges</string>
+    <string name="nav_settings">Camion et Pro</string>
+    <string name="save_load_cta">Enregistrer Devis de Charge</string>
+    <string name="log_fuel_cta">Enregistrer Arrêt Carburant</string>
+    <string name="export_csv_cta">Exporter CSV</string>
+</resources>

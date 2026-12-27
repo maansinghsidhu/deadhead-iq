@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">DeadheadIQ</string>
+    <string name="widget_name">DeadheadIQ RPM Gauge</string>
+    <string name="shortcut_new_load_short">New Load</string>
+    <string name="shortcut_new_load_long">New Load RPM Calc</string>
+    <string name="shortcut_log_fuel_short">Log Fuel</string>
+    <string name="shortcut_log_fuel_long">Log IFTA Fuel Stop</string>
+    <string name="nav_dispatch">Dispatch</string>
+    <string name="nav_ifta">IFTA</string>
+    <string name="nav_loads">Loads</string>
+    <string name="nav_settings">Truck &amp; Pro</string>
+    <string name="save_load_cta">Save Load Quote</string>
+    <string name="log_fuel_cta">Log Fuel Stop</string>
+    <string name="export_csv_cta">Export CSV</string>
+</resources>

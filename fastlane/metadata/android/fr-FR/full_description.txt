@@ -1,0 +1,11 @@
+Ne devinez plus votre marge bénéficiaire sur les kilomètres à vide. DeadheadIQ est le calculateur de taux par mile (RPM) essentiel pour les transporteurs indépendants.
+
+CARACTÉRISTIQUES:
+- Moteur RPM complet : Calcule le bénéfice net réel par mile en intégrant les miles à vide, chargés, le prix du diesel et les frais généraux.
+- Tachymètre de profit à arc fendu : Visualisez le seuil de rentabilité CPM par rapport au RPM offert avec solveur de contre-offre.
+- Registre carburant IFTA hors-ligne : Suivez les miles et achats de carburant sans connexion.
+- Widget d'écran d'accueil : RPM sur 7 jours en un coup d'œil.
+
+FONCTIONS PRO :
+- Scanner Gemini 2.5 Flash : Convertit instantanément les PDF de confirmation de fret en données structurées.
+- Synchronisation cloud et export comptable PDF/CSV.
