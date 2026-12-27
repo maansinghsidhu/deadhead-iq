@@ -101,12 +101,12 @@ class PlayBillingEntitlementRepository(
     private val appContext = context.applicationContext
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
 
-    private val _hasLivePurchase = MutableStateFlow(false)
+    private val hasLivePurchaseFlow = MutableStateFlow(false)
     private val _isProPreviewEnabled = MutableStateFlow(false)
     override val isProPreviewEnabled: StateFlow<Boolean> = _isProPreviewEnabled.asStateFlow()
 
     override val tier: StateFlow<AppTier> = combine(
-        _hasLivePurchase,
+        hasLivePurchaseFlow,
         _isProPreviewEnabled,
     ) { live, preview ->
         if (live || preview) AppTier.PRO else AppTier.FREE
@@ -340,7 +340,7 @@ class PlayBillingEntitlementRepository(
         val pending = relevant.any { it.purchaseState == Purchase.PurchaseState.PENDING }
 
         _hasPendingPurchase.value = pending
-        _hasLivePurchase.value = activePurchased.isNotEmpty()
+        hasLivePurchaseFlow.value = activePurchased.isNotEmpty()
 
         activePurchased.filter { !it.isAcknowledged }.forEach { purchase ->
             val ackParams = AcknowledgePurchaseParams.newBuilder()

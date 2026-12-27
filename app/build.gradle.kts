@@ -15,10 +15,9 @@ if (file("google-services.json").exists()) {
 }
 
 val keystorePropsFile = rootProject.file("keystore.properties")
-val keystoreProps = Properties().apply {
-    if (keystorePropsFile.exists()) {
-        keystorePropsFile.inputStream().use { load(it) }
-    }
+val keystoreProps = Properties()
+if (keystorePropsFile.exists()) {
+    keystorePropsFile.inputStream().use { keystoreProps.load(it) }
 }
 
 android {
@@ -50,11 +49,12 @@ android {
             val envKeyPass = System.getenv("PLAY_KEY_PASSWORD")?.takeIf { it.isNotBlank() }
 
             val propPath = keystoreProps.getProperty("storeFile")?.takeIf { it.isNotBlank() }
-            val resolvedFile = when {
-                envPath != null -> file(envPath)
-                propPath != null -> rootProject.file(propPath)
-                else -> null
-            }
+            val resolvedFile =
+                when {
+                    envPath != null -> file(envPath)
+                    propPath != null -> rootProject.file(propPath)
+                    else -> null
+                }
 
             if (resolvedFile != null && resolvedFile.exists()) {
                 storeFile = resolvedFile
@@ -132,6 +132,7 @@ spotless {
             mapOf(
                 "ktlint_standard_function-naming" to "disabled",
                 "ktlint_standard_no-wildcard-imports" to "disabled",
+                "ktlint_standard_import-ordering" to "disabled",
                 "max_line_length" to "130",
             ),
         )

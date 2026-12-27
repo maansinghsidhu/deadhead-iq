@@ -8,8 +8,9 @@ object CsvSanitizer {
 
     fun escapeCell(raw: String): String {
         val cleaned = raw.replace("\r\n", "\n")
+        val firstNonSpace = cleaned.trimStart().firstOrNull()
         val neutralized = if (cleaned.isNotEmpty() &&
-            (cleaned.first() in formulaTriggers || cleaned.trimStart().firstOrNull() in formulaTriggers)
+            (cleaned.first() in formulaTriggers || (firstNonSpace != null && firstNonSpace in formulaTriggers))
         ) {
             "'$cleaned"
         } else {
