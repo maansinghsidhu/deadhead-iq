@@ -320,14 +320,18 @@ class DeadheadViewModel(application: Application) : AndroidViewModel(application
             origin = extracted.origin.ifBlank { current.origin },
             destination = extracted.destination.ifBlank { current.destination },
             brokerName = extracted.brokerName.ifBlank { current.brokerName },
-            loadedMilesText =
-                if (extracted.loadedMiles > 0) extracted.loadedMiles.toInt().toString() else current.loadedMilesText,
-            deadheadMilesText =
-                if (extracted.deadheadMiles > 0) extracted.deadheadMiles.toInt().toString() else current.deadheadMilesText,
-            grossLinehaulText =
-                if (extracted.grossLinehaul > 0) extracted.grossLinehaul.toInt().toString() else current.grossLinehaulText,
+            loadedMilesText = positiveIntText(extracted.loadedMiles, current.loadedMilesText),
+            deadheadMilesText = positiveIntText(extracted.deadheadMiles, current.deadheadMilesText),
+            grossLinehaulText = positiveIntText(extracted.grossLinehaul, current.grossLinehaulText),
         )
         _aiStatusMessage.value = "Extracted ${extracted.origin} -> ${extracted.destination} (${extracted.sourceMode})."
+    }
+
+    private fun positiveIntText(
+        value: Double,
+        fallback: String,
+    ): String {
+        return if (value > 0) value.toInt().toString() else fallback
     }
 
     fun saveDefaultTruckProfile(profile: TruckCostProfile) {
