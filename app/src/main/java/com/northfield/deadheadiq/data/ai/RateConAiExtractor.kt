@@ -11,6 +11,8 @@ import com.northfield.deadheadiq.domain.ExtractedDispatchDocument
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.Json
+import java.io.ByteArrayOutputStream
+import java.io.InputStream
 
 class RateConAiExtractor(private val context: Context) {
     private val json = Json {
@@ -28,8 +30,8 @@ class RateConAiExtractor(private val context: Context) {
 
         val bytes = try {
             context.contentResolver.openInputStream(uri)?.use { stream ->
-                val buffer = stream.readNBytes(MAX_UPLOAD_BYTES + 1)
-                if (buffer.size > MAX_UPLOAD_BYTES) {
+                val buffer = readStreamBounded(stream, MAX_UPLOAD_BYTES)
+                if (buffer == null) {
                     return@withContext Result.failure(
                         IllegalArgumentException("Document exceeds 10 MB inline limit."),
                     )
@@ -116,6 +118,23 @@ class RateConAiExtractor(private val context: Context) {
                 confidenceNote = "Offline rate-con preview (connect Firebase AI for live extraction).",
             )
         }
+    }
+
+    private fun readStreamBounded(
+        stream: InputStream,
+        maxBytes: Int,
+    ): ByteArray? {
+        val out = ByteArrayOutputStream()
+        val chunk = ByteArray(8192)
+        var total = 0
+        while (true) {
+            val read = stream.read(chunk)
+            if (read <= 0) break
+            total += read
+            if (total > maxBytes) return null
+            out.write(chunk, 0, read)
+        }
+        return out.toByteArray()
     }
 
     private fun inferMimeFromUri(uri: Uri): String {
