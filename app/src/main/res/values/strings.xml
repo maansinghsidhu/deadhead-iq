@@ -13,4 +13,103 @@
     <string name="save_load_cta">Save Load Quote</string>
     <string name="log_fuel_cta">Log Fuel Stop</string>
     <string name="export_csv_cta">Export CSV</string>
+
+    <string name="rpm_all_in_header">ALL-IN RPM</string>
+    <string name="rpm_grade_badge_format">GRADE %1$s · %2$s</string>
+    <string name="rpm_net_profit_format">Net $%1$.0f</string>
+    <string name="rpm_break_even_format">Break-Even $%1$.2f/mi</string>
+    <string name="rpm_ask_broker_format">Ask Broker: $%1$.0f</string>
+    <string name="rpm_target_needle_format">Target Net Needle: $%1$.2f/mi</string>
+
+    <string name="label_loaded_miles">Loaded Mi</string>
+    <string name="label_deadhead_miles">Deadhead Mi</string>
+    <string name="label_gross_pay">Gross Pay ($)</string>
+    <string name="label_lumper_tolls">Lumper/Tolls ($)</string>
+    <string name="title_deadhead_sensitivity">Deadhead Sensitivity</string>
+    <string name="label_origin">Origin</string>
+    <string name="label_destination">Destination</string>
+    <string name="label_truck_mpg">Truck MPG</string>
+    <string name="label_diesel_price">Diesel $/gal</string>
+    <string name="label_factor_pct" formatted="false">Factor %</string>
+    <string name="label_daily_fixed">Daily Fixed ($)</string>
+    <string name="label_trip_days">Trip Days</string>
+    <string name="cost_fuel">Fuel</string>
+    <string name="cost_overhead">Overhead</string>
+    <string name="cost_factoring">Factoring</string>
+    <string name="cost_loaded_rpm">Loaded RPM</string>
+    <string name="ai_scanner_title_pro">Gemini 2.5 Flash Rate-Con &amp; Receipt Scanner</string>
+    <string name="ai_scanner_title_free">Rate-Con &amp; Receipt AI Scanner (Pro)</string>
+    <string name="ai_scanning">Scanning…</string>
+    <string name="ai_scan_pdf">Scan PDF</string>
+    <string name="ai_scan_photo">Scan Photo</string>
+    <string name="share_summary_chooser">Share Load Summary</string>
+    <string name="cd_share_summary">Share summary</string>
+    <string name="action_share">Share</string>
+
+    <string name="ifta_header_title">Quarterly IFTA Fuel &amp; Miles Ledger</string>
+    <string name="ifta_quarter_pro_format">%1$s (Pro)</string>
+    <string name="ifta_stat_total_miles">Total Miles</string>
+    <string name="ifta_stat_fuel_purchased">Fuel Purchased</string>
+    <string name="ifta_stat_net_spread">Net IFTA Spread</string>
+    <string name="ifta_export_pdf_pro">Export Accountant PDF &amp; P&amp;L Bundle</string>
+    <string name="ifta_export_pdf_free">Accountant IFTA &amp; P&amp;L PDF Bundle (Pro)</string>
+    <string name="ifta_share_report_chooser">Share IFTA Report</string>
+    <string name="ifta_empty_title">No state mileage or fuel stops logged for %1$s yet.</string>
+    <string name="ifta_empty_subtitle">Tap Log Fuel Stop to record state odometer miles and diesel gallons.</string>
+    <string name="ifta_state_spread_header">State-by-State Tax Spread</string>
+    <string name="ifta_recent_entries_header">Recent Fuel &amp; State Entries (%1$d)</string>
+    <string name="ifta_status_owed">Owed</string>
+    <string name="ifta_status_credit">Credit</string>
+    <string name="ifta_default_station">Diesel Stop</string>
+    <string name="cd_delete_fuel_stop">Delete fuel stop</string>
+    <string name="dialog_log_fuel_title">Log IFTA Fuel &amp; State Miles</string>
+    <string name="dialog_log_fuel_state_label">State (%1$s: $%2$.3f/gal)</string>
+    <string name="dialog_log_fuel_miles">State Miles</string>
+    <string name="dialog_log_fuel_gallons">Gallons</string>
+    <string name="dialog_log_fuel_price">$/Gallon</string>
+    <string name="dialog_log_fuel_station">Truck Stop</string>
+    <string name="dialog_log_fuel_validation_error">Enter positive state miles or fuel gallons.</string>
+    <string name="dialog_save_stop">Save Stop</string>
+    <string name="dialog_cancel">Cancel</string>
+
+    <string name="loads_rolling_rpm_title">Rolling 7-Day All-In RPM</string>
+    <string name="loads_saved_count_format">%1$d Saved Loads</string>
+    <string name="loads_total_net_format">Total Net: $%1$.0f</string>
+    <string name="loads_search_label">Search city, state, or broker</string>
+    <string name="loads_lane_rankings_title">Top Lane Profitability Ranking</string>
+    <string name="loads_unlock_pro">Unlock Pro</string>
+    <string name="loads_empty_none">No saved load quotes yet.</string>
+    <string name="loads_empty_filtered">No matching loads found.</string>
+    <string name="loads_empty_hint">Calculate a load on the Dispatch tab and tap Save Load Quote.</string>
+    <string name="loads_re_quote">Re-Quote</string>
+    <string name="cd_delete_load_quote">Delete load quote</string>
+    <string name="dialog_delete_load_title">Delete Load Quote?</string>
+    <string name="dialog_delete_load_body">Remove %1$s -> %2$s from your local history?</string>
+    <string name="dialog_delete_confirm">Delete</string>
+    <string name="dialog_delete_keep">Keep</string>
+
+    <string name="pro_active_title">DeadheadIQ Pro Active</string>
+    <string name="pro_upgrade_title">Upgrade to DeadheadIQ Pro</string>
+    <string name="pro_upgrade_subtitle">Gemini 2.5 Flash rate-con &amp; fuel OCR, Accountant IFTA PDF+CSV bundle, multi-year lane ranking, and Firestore multi-device sync.</string>
+    <string name="settings_restore_purchases">Restore Purchases</string>
+    <string name="settings_pro_preview">Pro Preview</string>
+    <string name="settings_best_value_format">%1$s ★ Best Value</string>
+    <string name="settings_manage">Manage</string>
+    <string name="settings_choose">Choose</string>
+    <string name="settings_truck_profile_title">Truck Cost Profile &amp; Presets</string>
+    <string name="settings_default_mpg">Default MPG</string>
+    <string name="settings_target_net_rpm">Target Net $/mi</string>
+    <string name="settings_apply_rig_defaults">Apply &amp; Save Rig Defaults</string>
+    <string name="settings_cloud_sync_title">Optional Multi-Device Cloud Sync</string>
+    <string name="settings_signed_in_as">Signed in as %1$s</string>
+    <string name="settings_cloud_offline_desc" formatted="false">100% offline-first. Sign in optionally with Google to sync loads and IFTA stops.</string>
+    <string name="settings_google_sign_in">Google Sign-In</string>
+    <string name="settings_sync_now">Sync Now</string>
+    <string name="settings_sign_out">Sign Out</string>
+    <string name="settings_display_contrast_title">Cab Display &amp; Contrast</string>
+    <string name="settings_dynamic_color">Material You Dynamic Color</string>
+
+    <string name="widget_header_7d_rpm">DeadheadIQ · 7d RPM</string>
+    <string name="widget_floor_cpm_format">Floor: $%1$.2f/mi CPM</string>
+    <string name="widget_log_fuel_button">+ Log Fuel Stop</string>
 </resources>

@@ -35,9 +35,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
+import com.northfield.deadheadiq.R
 import com.northfield.deadheadiq.data.billing.AppTier
 import com.northfield.deadheadiq.data.billing.BillingProductOffer
 import com.northfield.deadheadiq.data.preferences.ThemeModePreference
@@ -130,13 +132,16 @@ private fun ProSubscriptionCard(
     ) {
         Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             Text(
-                text = if (tier == AppTier.PRO) "DeadheadIQ Pro Active" else "Upgrade to DeadheadIQ Pro",
+                text = if (tier == AppTier.PRO) {
+                    stringResource(R.string.pro_active_title)
+                } else {
+                    stringResource(R.string.pro_upgrade_title)
+                },
                 style = MaterialTheme.typography.titleLarge,
                 fontWeight = FontWeight.Bold,
             )
             Text(
-                text = "Gemini 2.5 Flash rate-con & fuel OCR, Accountant IFTA PDF+CSV bundle, " +
-                    "multi-year lane ranking, and Firestore multi-device sync.",
+                text = stringResource(R.string.pro_upgrade_subtitle),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -162,10 +167,10 @@ private fun ProSubscriptionCard(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 TextButton(onClick = onRestorePurchases, modifier = Modifier.testTag("restore_purchases_button")) {
-                    Text("Restore Purchases")
+                    Text(stringResource(R.string.settings_restore_purchases))
                 }
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Text(text = "Pro Preview", style = MaterialTheme.typography.labelLarge)
+                    Text(text = stringResource(R.string.settings_pro_preview), style = MaterialTheme.typography.labelLarge)
                     Switch(
                         checked = isProPreviewEnabled,
                         onCheckedChange = onToggleProPreview,
@@ -193,7 +198,11 @@ private fun OfferRow(
         ) {
             Column(modifier = Modifier.weight(1f)) {
                 Text(
-                    text = if (offer.isBestValue) "${offer.title} ★ Best Value" else offer.title,
+                    text = if (offer.isBestValue) {
+                        stringResource(R.string.settings_best_value_format, offer.title)
+                    } else {
+                        offer.title
+                    },
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.Bold,
                 )
@@ -209,7 +218,7 @@ private fun OfferRow(
                     .sizeIn(minHeight = 48.dp)
                     .testTag("buy_${offer.productId}"),
             ) {
-                Text(if (isPro) "Manage" else "Choose")
+                Text(if (isPro) stringResource(R.string.settings_manage) else stringResource(R.string.settings_choose))
             }
         }
     }
@@ -232,7 +241,7 @@ private fun TruckCostProfileCard(
         shape = RoundedCornerShape(18.dp),
     ) {
         Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            Text(text = "Truck Cost Profile & Presets", style = MaterialTheme.typography.titleLarge)
+            Text(text = stringResource(R.string.settings_truck_profile_title), style = MaterialTheme.typography.titleLarge)
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 BUILT_IN_PRESETS.forEach { preset ->
                     FilterChip(
@@ -250,14 +259,29 @@ private fun TruckCostProfileCard(
                 }
             }
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                DecimalField(mpgText, { mpgText = it }, "Default MPG", Modifier.weight(1f))
-                DecimalField(dieselText, { dieselText = it }, "Diesel $/gal", Modifier.weight(1f))
+                DecimalField(mpgText, { mpgText = it }, stringResource(R.string.settings_default_mpg), Modifier.weight(1f))
+                DecimalField(dieselText, { dieselText = it }, stringResource(R.string.label_diesel_price), Modifier.weight(1f))
             }
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                DecimalField(overheadText, { overheadText = it }, "Daily Fixed ($)", Modifier.weight(1f))
-                DecimalField(factoringText, { factoringText = it }, "Factor %", Modifier.weight(1f))
+                DecimalField(
+                    value = overheadText,
+                    onValueChange = { overheadText = it },
+                    label = stringResource(R.string.label_daily_fixed),
+                    modifier = Modifier.weight(1f),
+                )
+                DecimalField(
+                    value = factoringText,
+                    onValueChange = { factoringText = it },
+                    label = stringResource(R.string.label_factor_pct),
+                    modifier = Modifier.weight(1f),
+                )
             }
-            DecimalField(targetRpmText, { targetRpmText = it }, "Target Net $/mi", Modifier.fillMaxWidth())
+            DecimalField(
+                value = targetRpmText,
+                onValueChange = { targetRpmText = it },
+                label = stringResource(R.string.settings_target_net_rpm),
+                modifier = Modifier.fillMaxWidth(),
+            )
             Button(
                 onClick = {
                     onSaveTruckProfile(
@@ -276,7 +300,7 @@ private fun TruckCostProfileCard(
                     .sizeIn(minHeight = 48.dp)
                     .testTag("save_truck_profile_button"),
             ) {
-                Text("Apply & Save Rig Defaults")
+                Text(stringResource(R.string.settings_apply_rig_defaults))
             }
         }
     }
@@ -294,11 +318,11 @@ private fun CloudSyncCard(
         shape = RoundedCornerShape(18.dp),
     ) {
         Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Text(text = "Optional Multi-Device Cloud Sync", style = MaterialTheme.typography.titleLarge)
+            Text(text = stringResource(R.string.settings_cloud_sync_title), style = MaterialTheme.typography.titleLarge)
             val statusText = cloudAuthState.statusMessage ?: if (cloudAuthState.isSignedIn) {
-                "Signed in as ${cloudAuthState.userEmail ?: cloudAuthState.userId}"
+                stringResource(R.string.settings_signed_in_as, cloudAuthState.userEmail ?: cloudAuthState.userId.orEmpty())
             } else {
-                "100% offline-first. Sign in optionally with Google to sync loads and IFTA stops."
+                stringResource(R.string.settings_cloud_offline_desc)
             }
             Text(
                 text = statusText,
@@ -308,14 +332,14 @@ private fun CloudSyncCard(
             Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 if (!cloudAuthState.isSignedIn) {
                     OutlinedButton(onClick = onGoogleSignIn, modifier = Modifier.weight(1f).sizeIn(minHeight = 48.dp)) {
-                        Text("Google Sign-In")
+                        Text(stringResource(R.string.settings_google_sign_in))
                     }
                 } else {
                     Button(onClick = onCloudSyncNow, modifier = Modifier.weight(1f).sizeIn(minHeight = 48.dp)) {
-                        Text("Sync Now")
+                        Text(stringResource(R.string.settings_sync_now))
                     }
                     OutlinedButton(onClick = onSignOut, modifier = Modifier.sizeIn(minHeight = 48.dp)) {
-                        Text("Sign Out")
+                        Text(stringResource(R.string.settings_sign_out))
                     }
                 }
             }
@@ -335,7 +359,7 @@ private fun DisplayPreferencesCard(
         shape = RoundedCornerShape(18.dp),
     ) {
         Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Text(text = "Cab Display & Contrast", style = MaterialTheme.typography.titleLarge)
+            Text(text = stringResource(R.string.settings_display_contrast_title), style = MaterialTheme.typography.titleLarge)
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 ThemeModePreference.entries.forEach { mode ->
                     FilterChip(
@@ -350,7 +374,7 @@ private fun DisplayPreferencesCard(
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Text(text = "Material You Dynamic Color", style = MaterialTheme.typography.bodyLarge)
+                Text(text = stringResource(R.string.settings_dynamic_color), style = MaterialTheme.typography.bodyLarge)
                 Switch(checked = preferences.dynamicColorEnabled, onCheckedChange = onDynamicColorChange)
             }
         }

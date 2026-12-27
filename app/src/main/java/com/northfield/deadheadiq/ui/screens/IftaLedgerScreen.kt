@@ -47,13 +47,15 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.testTagsAsResourceId
-import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.core.content.FileProvider
+import com.northfield.deadheadiq.R
 import com.northfield.deadheadiq.data.billing.AppTier
 import com.northfield.deadheadiq.data.local.IftaFuelStopEntity
 import com.northfield.deadheadiq.domain.IftaQuarterSummary
@@ -115,13 +117,16 @@ fun IftaLedgerScreen(
             item { EmptyIftaCard(activeQuarter = activeQuarter) }
         } else {
             item {
-                Text(text = "State-by-State Tax Spread", style = MaterialTheme.typography.titleLarge)
+                Text(text = stringResource(R.string.ifta_state_spread_header), style = MaterialTheme.typography.titleLarge)
             }
             items(summary.rows, key = { it.stateCode }) { row ->
                 IftaStateRowCard(row = row)
             }
             item {
-                Text(text = "Recent Fuel & State Entries (${fuelStops.size})", style = MaterialTheme.typography.titleLarge)
+                Text(
+                    text = stringResource(R.string.ifta_recent_entries_header, fuelStops.size),
+                    style = MaterialTheme.typography.titleLarge,
+                )
             }
             items(fuelStops, key = { it.id }) { stop ->
                 FuelStopCard(stop = stop, onDelete = { onDeleteFuelStop(stop.id) })
@@ -144,7 +149,7 @@ private fun QuarterSelectorHeader(
     onRequirePro: () -> Unit,
 ) {
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Text(text = "Quarterly IFTA Fuel & Miles Ledger", style = MaterialTheme.typography.headlineMedium)
+        Text(text = stringResource(R.string.ifta_header_title), style = MaterialTheme.typography.headlineMedium)
         FlowRow(
             horizontalArrangement = Arrangement.spacedBy(8.dp),
             verticalArrangement = Arrangement.spacedBy(4.dp),
@@ -154,7 +159,7 @@ private fun QuarterSelectorHeader(
                 FilterChip(
                     selected = q == activeQuarter,
                     onClick = { if (locked) onRequirePro() else onSelectQuarter(q) },
-                    label = { Text(if (locked) "$q (Pro)" else q) },
+                    label = { Text(if (locked) stringResource(R.string.ifta_quarter_pro_format, q) else q) },
                     modifier = Modifier.testTag("quarter_chip_$q"),
                 )
             }
@@ -185,10 +190,18 @@ private fun IftaSummaryCard(
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
             Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                SummaryStat("Total Miles", String.format(Locale.US, "%.0f mi", summary.totalMiles), Modifier.weight(1f))
-                SummaryStat("Fuel Purchased", String.format(Locale.US, "%.1f gal", summary.totalGallons), Modifier.weight(1f))
                 SummaryStat(
-                    "Net IFTA Spread",
+                    stringResource(R.string.ifta_stat_total_miles),
+                    String.format(Locale.US, "%.0f mi", summary.totalMiles),
+                    Modifier.weight(1f),
+                )
+                SummaryStat(
+                    stringResource(R.string.ifta_stat_fuel_purchased),
+                    String.format(Locale.US, "%.1f gal", summary.totalGallons),
+                    Modifier.weight(1f),
+                )
+                SummaryStat(
+                    stringResource(R.string.ifta_stat_net_spread),
                     String.format(Locale.US, "$%.2f", summary.totalNetTaxSpreadDollars),
                     Modifier.weight(1f),
                 )
@@ -203,7 +216,7 @@ private fun IftaSummaryCard(
                 ) {
                     Icon(Icons.Default.Add, contentDescription = null)
                     Spacer(modifier = Modifier.padding(horizontal = 3.dp))
-                    Text("Log Fuel Stop")
+                    Text(stringResource(R.string.log_fuel_cta))
                 }
                 OutlinedButton(
                     onClick = onExportCsv,
@@ -214,7 +227,7 @@ private fun IftaSummaryCard(
                 ) {
                     Icon(Icons.Default.Download, contentDescription = null)
                     Spacer(modifier = Modifier.padding(horizontal = 3.dp))
-                    Text("Export CSV")
+                    Text(stringResource(R.string.export_csv_cta))
                 }
             }
             OutlinedButton(
@@ -228,9 +241,9 @@ private fun IftaSummaryCard(
                 Spacer(modifier = Modifier.padding(horizontal = 4.dp))
                 Text(
                     if (tier == AppTier.PRO) {
-                        "Export Accountant PDF & P&L Bundle"
+                        stringResource(R.string.ifta_export_pdf_pro)
                     } else {
-                        "Accountant IFTA & P&L PDF Bundle (Pro)"
+                        stringResource(R.string.ifta_export_pdf_free)
                     },
                 )
             }
@@ -268,6 +281,7 @@ private fun ExportStatusBanner(
                 modifier = Modifier.weight(1f),
             )
             if (exportFile != null && exportFile.exists()) {
+                val shareReportChooser = stringResource(R.string.ifta_share_report_chooser)
                 TextButton(
                     onClick = {
                         val uri = FileProvider.getUriForFile(context, "${context.packageName}.fileprovider", exportFile)
@@ -276,10 +290,10 @@ private fun ExportStatusBanner(
                             putExtra(Intent.EXTRA_STREAM, uri)
                             addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
                         }
-                        context.startActivity(Intent.createChooser(intent, "Share IFTA Report"))
+                        context.startActivity(Intent.createChooser(intent, shareReportChooser))
                     },
                 ) {
-                    Text("Share")
+                    Text(stringResource(R.string.action_share))
                 }
             }
         }
@@ -301,11 +315,11 @@ private fun EmptyIftaCard(activeQuarter: String) {
         ) {
             Icon(Icons.Default.LocalGasStation, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
             Text(
-                text = "No state mileage or fuel stops logged for $activeQuarter yet.",
+                text = stringResource(R.string.ifta_empty_title, activeQuarter),
                 style = MaterialTheme.typography.titleMedium,
             )
             Text(
-                text = "Tap Log Fuel Stop to record state odometer miles and diesel gallons.",
+                text = stringResource(R.string.ifta_empty_subtitle),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -356,7 +370,11 @@ private fun IftaStateRowCard(row: IftaStateSpreadRow) {
                     },
                 )
                 Text(
-                    text = if (row.netTaxSpreadDollars > 0.0) "Owed" else "Credit",
+                    text = if (row.netTaxSpreadDollars > 0.0) {
+                        stringResource(R.string.ifta_status_owed)
+                    } else {
+                        stringResource(R.string.ifta_status_credit)
+                    },
                     style = MaterialTheme.typography.labelMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -383,7 +401,7 @@ private fun FuelStopCard(
         ) {
             Column(modifier = Modifier.weight(1f)) {
                 Text(
-                    text = "${stop.stateCode} · ${stop.stationName.ifBlank { "Diesel Stop" }}",
+                    text = "${stop.stateCode} · ${stop.stationName.ifBlank { stringResource(R.string.ifta_default_station) }}",
                     style = MaterialTheme.typography.titleMedium,
                 )
                 Text(
@@ -402,7 +420,7 @@ private fun FuelStopCard(
                 onClick = onDelete,
                 modifier = Modifier.sizeIn(minWidth = 48.dp, minHeight = 48.dp),
             ) {
-                Icon(Icons.Default.DeleteOutline, contentDescription = "Delete fuel stop")
+                Icon(Icons.Default.DeleteOutline, contentDescription = stringResource(R.string.cd_delete_fuel_stop))
             }
         }
     }
@@ -420,11 +438,12 @@ private fun LogFuelStopDialog(
     var priceText by rememberSaveable { mutableStateOf("3.85") }
     var stationText by rememberSaveable { mutableStateOf("") }
     var validationError by rememberSaveable { mutableStateOf<String?>(null) }
+    val emptyStopError = stringResource(R.string.dialog_log_fuel_validation_error)
 
     AlertDialog(
         onDismissRequest = onDismiss,
         modifier = Modifier.semantics { testTagsAsResourceId = true },
-        title = { Text("Log IFTA Fuel & State Miles") },
+        title = { Text(stringResource(R.string.dialog_log_fuel_title)) },
         text = {
             Column(
                 modifier = Modifier.verticalScroll(rememberScrollState()),
@@ -464,7 +483,7 @@ private fun LogFuelStopDialog(
                     val parsedGallons = gallonsText.toDoubleOrNull() ?: 0.0
                     val parsedPrice = priceText.toDoubleOrNull() ?: 3.85
                     if (parsedMiles <= 0.0 && parsedGallons <= 0.0) {
-                        validationError = "Enter positive state miles or fuel gallons."
+                        validationError = emptyStopError
                     } else {
                         onSave(
                             stateCode.ifBlank { "TX" },
@@ -477,10 +496,10 @@ private fun LogFuelStopDialog(
                 },
                 modifier = Modifier.testTag("save_fuel_stop_button"),
             ) {
-                Text("Save Stop")
+                Text(stringResource(R.string.dialog_save_stop))
             }
         },
-        dismissButton = { TextButton(onClick = onDismiss) { Text("Cancel") } },
+        dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.dialog_cancel)) } },
     )
 }
 
@@ -513,7 +532,15 @@ private fun FuelStopDialogFields(
         OutlinedTextField(
             value = stateCode,
             onValueChange = { onStateChange(it.uppercase().take(2)) },
-            label = { Text("State (${jurisdiction.name}: $${jurisdiction.dieselTaxRatePerGallon}/gal)") },
+            label = {
+                Text(
+                    stringResource(
+                        R.string.dialog_log_fuel_state_label,
+                        jurisdiction.name,
+                        jurisdiction.dieselTaxRatePerGallon,
+                    ),
+                )
+            },
             singleLine = true,
             modifier = Modifier
                 .fillMaxWidth()
@@ -523,7 +550,7 @@ private fun FuelStopDialogFields(
             OutlinedTextField(
                 value = milesText,
                 onValueChange = { onMilesChange(sanitizeDecimalInput(it)) },
-                label = { Text("State Miles") },
+                label = { Text(stringResource(R.string.dialog_log_fuel_miles)) },
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                 singleLine = true,
                 modifier = Modifier
@@ -533,7 +560,7 @@ private fun FuelStopDialogFields(
             OutlinedTextField(
                 value = gallonsText,
                 onValueChange = { onGallonsChange(sanitizeDecimalInput(it)) },
-                label = { Text("Gallons") },
+                label = { Text(stringResource(R.string.dialog_log_fuel_gallons)) },
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                 singleLine = true,
                 modifier = Modifier
@@ -545,7 +572,7 @@ private fun FuelStopDialogFields(
             OutlinedTextField(
                 value = priceText,
                 onValueChange = { onPriceChange(sanitizeDecimalInput(it)) },
-                label = { Text("$/Gallon") },
+                label = { Text(stringResource(R.string.dialog_log_fuel_price)) },
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                 singleLine = true,
                 modifier = Modifier
@@ -555,7 +582,7 @@ private fun FuelStopDialogFields(
             OutlinedTextField(
                 value = stationText,
                 onValueChange = onStationChange,
-                label = { Text("Truck Stop") },
+                label = { Text(stringResource(R.string.dialog_log_fuel_station)) },
                 singleLine = true,
                 modifier = Modifier
                     .weight(1.3f)

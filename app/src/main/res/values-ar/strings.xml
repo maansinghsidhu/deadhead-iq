@@ -1,16 +1,115 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">DeadheadIQ</string>
-    <string name="widget_name">مقياس أرباح الشحن DeadheadIQ</string>
-    <string name="shortcut_new_load_short">حملة جديدة</string>
-    <string name="shortcut_new_load_long">حاسبة معدل الإيرادات لكل ميل</string>
-    <string name="shortcut_log_fuel_short">تسجيل الوقود</string>
-    <string name="shortcut_log_fuel_long">تسجيل محطة وقود IFTA</string>
-    <string name="nav_dispatch">الإرسال</string>
-    <string name="nav_ifta">ضريبة IFTA</string>
-    <string name="nav_loads">الشحنات</string>
-    <string name="nav_settings">الشاحنة و Pro</string>
-    <string name="save_load_cta">حفظ عرض الشحن</string>
-    <string name="log_fuel_cta">تسجيل محطة الوقود</string>
-    <string name="export_csv_cta">تصدير CSV</string>
+    <string name="widget_name">مقیاس RPM ددسر ای کیو</string>
+    <string name="shortcut_new_load_short">بار جدید</string>
+    <string name="shortcut_new_load_long">محاسبه RPM بار جدید</string>
+    <string name="shortcut_log_fuel_short">ثبت سوخت</string>
+    <string name="shortcut_log_fuel_long">ثبت ایستگاه سوخت IFTA</string>
+    <string name="nav_dispatch">دیسپاچ</string>
+    <string name="nav_ifta">مالیات IFTA</string>
+    <string name="nav_loads">بارها</string>
+    <string name="nav_settings">کامیون و پرو</string>
+    <string name="save_load_cta">ذخیره استعلام بار</string>
+    <string name="log_fuel_cta">ثبت ایستگاه سوخت</string>
+    <string name="export_csv_cta">خروجی CSV</string>
+
+    <string name="rpm_all_in_header">RPM جامع (ALL-IN)</string>
+    <string name="rpm_grade_badge_format">درجه %1$s · %2$s</string>
+    <string name="rpm_net_profit_format">سود خالص $%1$.0f</string>
+    <string name="rpm_break_even_format">سر به سر $%1$.2f/mi</string>
+    <string name="rpm_ask_broker_format">پیشنهاد به بروکر: $%1$.0f</string>
+    <string name="rpm_target_needle_format">عقربه سود هدف: $%1$.2f/mi</string>
+
+    <string name="label_loaded_miles">مایل باردار</string>
+    <string name="label_deadhead_miles">مایل خالی (ددسر)</string>
+    <string name="label_gross_pay">درآمد ناخالص ($)</string>
+    <string name="label_lumper_tolls">هزینه تخلیه/عوارض ($)</string>
+    <string name="title_deadhead_sensitivity">حساسیت مایل خالی</string>
+    <string name="label_origin">مبدا</string>
+    <string name="label_destination">مقصد</string>
+    <string name="label_truck_mpg">مصرف سوخت کامیون (MPG)</string>
+    <string name="label_diesel_price">قیمت گازوئیل $/gal</string>
+    <string name="label_factor_pct" formatted="false">فکتورینگ %</string>
+    <string name="label_daily_fixed">هزینه ثابت روزانه ($)</string>
+    <string name="label_trip_days">روزهای سفر</string>
+    <string name="cost_fuel">سوخت</string>
+    <string name="cost_overhead">سربار</string>
+    <string name="cost_factoring">فکتورینگ</string>
+    <string name="cost_loaded_rpm">RPM باردار</string>
+    <string name="ai_scanner_title_pro">اسکنر هوش مصنوعی نرخ‌نامه و رسید Gemini 2.5 Flash</string>
+    <string name="ai_scanner_title_free">اسکنر هوش مصنوعی نرخ‌نامه و رسید (پرو)</string>
+    <string name="ai_scanning">در حال اسکن…</string>
+    <string name="ai_scan_pdf">اسکن PDF</string>
+    <string name="ai_scan_photo">اسکن عکس</string>
+    <string name="share_summary_chooser">اشتراک‌گذاری خلاصه بار</string>
+    <string name="cd_share_summary">اشتراک‌گذاری خلاصه</string>
+    <string name="action_share">اشتراک‌گذاری</string>
+
+    <string name="ifta_header_title">دفتر کل سوخت و مایل فصلی IFTA</string>
+    <string name="ifta_quarter_pro_format">%1$s (پرو)</string>
+    <string name="ifta_stat_total_miles">مایل کل</string>
+    <string name="ifta_stat_fuel_purchased">سوخت خریداری شده</string>
+    <string name="ifta_stat_net_spread">تفاوت خالص IFTA</string>
+    <string name="ifta_export_pdf_pro">خروجی بسته PDF و سود و زیان حسابدار</string>
+    <string name="ifta_export_pdf_free">بسته PDF حسابدار IFTA و سود و زیان (پرو)</string>
+    <string name="ifta_share_report_chooser">اشتراک‌گذاری گزارش IFTA</string>
+    <string name="ifta_empty_title">هیچ مسافت ایالتی یا ایستگاه سوختی برای %1$s ثبت نشده است.</string>
+    <string name="ifta_empty_subtitle">برای ثبت مایل‌های کیلومترشمار ایالتی و گالن‌های گازوئیل، روی ثبت ایستگاه سوخت ضربه بزنید.</string>
+    <string name="ifta_state_spread_header">تفاوت مالیاتی ایالت به ایالت</string>
+    <string name="ifta_recent_entries_header">ورودی‌های اخیر سوخت و ایالت (%1$d)</string>
+    <string name="ifta_status_owed">بدهکار</string>
+    <string name="ifta_status_credit">بستانکار</string>
+    <string name="ifta_default_station">ایستگاه گازوئیل</string>
+    <string name="cd_delete_fuel_stop">حذف ایستگاه سوخت</string>
+    <string name="dialog_log_fuel_title">ثبت سوخت IFTA و مایل‌های ایالتی</string>
+    <string name="dialog_log_fuel_state_label">ایالت (%1$s: $%2$.3f/gal)</string>
+    <string name="dialog_log_fuel_miles">مایل‌های ایالتی</string>
+    <string name="dialog_log_fuel_gallons">گالن‌ها</string>
+    <string name="dialog_log_fuel_price">$/قیمت هر گالن</string>
+    <string name="dialog_log_fuel_station">توقفگاه کامیون</string>
+    <string name="dialog_log_fuel_validation_error">مایل‌های ایالتی یا گالن‌های سوخت مثبت وارد کنید.</string>
+    <string name="dialog_save_stop">ذخیره توقف</string>
+    <string name="dialog_cancel">لغو</string>
+
+    <string name="loads_rolling_rpm_title">RPM جامع ۷ روزه متوالی</string>
+    <string name="loads_saved_count_format">%1$d بار ذخیره شده</string>
+    <string name="loads_total_net_format">مجموع خالص: $%1$.0f</string>
+    <string name="loads_search_label">جستجوی شهر، ایالت یا بروکر</string>
+    <string name="loads_lane_rankings_title">رتبه‌بندی سودآوری مسیرهای برتر</string>
+    <string name="loads_unlock_pro">باز کردن نسخه پرو</string>
+    <string name="loads_empty_none">هنوز استعلام باری ذخیره نشده است.</string>
+    <string name="loads_empty_filtered">باری مطابق جستجو یافت نشد.</string>
+    <string name="loads_empty_hint">یک بار را در تب دیسپاچ محاسبه کنید و روی ذخیره استعلام بار ضربه بزنید.</string>
+    <string name="loads_re_quote">استعلام مجدد</string>
+    <string name="cd_delete_load_quote">حذف استعلام بار</string>
+    <string name="dialog_delete_load_title">حذف استعلام بار؟</string>
+    <string name="dialog_delete_load_body">آیا %1$s -> %2$s از تاریخچه محلی حذف شود؟</string>
+    <string name="dialog_delete_confirm">حذف</string>
+    <string name="dialog_delete_keep">حفظ</string>
+
+    <string name="pro_active_title">نسخه پرو DeadheadIQ فعال است</string>
+    <string name="pro_upgrade_title">ارتقا به DeadheadIQ Pro</string>
+    <string name="pro_upgrade_subtitle">OCR نرخ‌نامه و سوخت Gemini 2.5 Flash، بسته PDF+CSV مالیاتی IFTA، رتبه‌بندی مسیر چندساله، و همگام‌سازی ابری Firestore.</string>
+    <string name="settings_restore_purchases">بازیابی خریدها</string>
+    <string name="settings_pro_preview">پیش‌نمایش پرو</string>
+    <string name="settings_best_value_format">%1$s ★ بهترین ارزش</string>
+    <string name="settings_manage">مدیریت</string>
+    <string name="settings_choose">انتخاب</string>
+    <string name="settings_truck_profile_title">پروفایل هزینه کامیون و پیش‌فرض‌ها</string>
+    <string name="settings_default_mpg">MPG پیش‌فرض</string>
+    <string name="settings_target_net_rpm">خالص هدف $/mi</string>
+    <string name="settings_apply_rig_defaults">اعمال و ذخیره پیش‌فرض‌های ریگ</string>
+    <string name="settings_cloud_sync_title">همگام‌سازی ابری چنددستگاهی اختیاری</string>
+    <string name="settings_signed_in_as">وارد شده به عنوان %1$s</string>
+    <string name="settings_cloud_offline_desc" formatted="false">صددرصد آفلاین-اول. برای همگام‌سازی بارها و ایستگاه‌های IFTA به‌طور اختیاری با گوگل وارد شوید.</string>
+    <string name="settings_google_sign_in">ورود با گوگل</string>
+    <string name="settings_sync_now">همگام‌سازی اکنون</string>
+    <string name="settings_sign_out">خروج</string>
+    <string name="settings_display_contrast_title">نمایش کابین و کنتراست</string>
+    <string name="settings_dynamic_color">رنگ پویا Material You</string>
+
+    <string name="widget_header_7d_rpm">DeadheadIQ · RPM ۷ روزه</string>
+    <string name="widget_floor_cpm_format">کف: $%1$.2f/mi CPM</string>
+    <string name="widget_log_fuel_button">+ ثبت ایستگاه سوخت</string>
 </resources>

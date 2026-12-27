@@ -1,16 +1,115 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">DeadheadIQ</string>
-    <string name="widget_name">Pulsometro RPM DeadheadIQ</string>
+    <string name="widget_name">Contachilometri RPM DeadheadIQ</string>
     <string name="shortcut_new_load_short">Nuovo Carico</string>
-    <string name="shortcut_new_load_long">Calcolatore RPM Carico</string>
-    <string name="shortcut_log_fuel_short">Registra Carburante</string>
-    <string name="shortcut_log_fuel_long">Registra Fermata IFTA</string>
+    <string name="shortcut_new_load_long">Calcolo RPM Carico</string>
+    <string name="shortcut_log_fuel_short">Reg. Carburante</string>
+    <string name="shortcut_log_fuel_long">Registra Sosta IFTA</string>
     <string name="nav_dispatch">Spedizione</string>
     <string name="nav_ifta">IFTA</string>
     <string name="nav_loads">Carichi</string>
-    <string name="nav_settings">Camion e Pro</string>
-    <string name="save_load_cta">Salva Preventivo Carico</string>
-    <string name="log_fuel_cta">Registra Fermata Carburante</string>
+    <string name="nav_settings">Camion &amp; Pro</string>
+    <string name="save_load_cta">Salva Quotazione</string>
+    <string name="log_fuel_cta">Registra Sosta</string>
     <string name="export_csv_cta">Esporta CSV</string>
+
+    <string name="rpm_all_in_header">RPM ALL-IN</string>
+    <string name="rpm_grade_badge_format">VALUTAZIONE %1$s · %2$s</string>
+    <string name="rpm_net_profit_format">Netto $%1$.0f</string>
+    <string name="rpm_break_even_format">Pareggio $%1$.2f/mi</string>
+    <string name="rpm_ask_broker_format">Chiedi al Broker: $%1$.0f</string>
+    <string name="rpm_target_needle_format">Target Netto: $%1$.2f/mi</string>
+
+    <string name="label_loaded_miles">Miglia Cariche</string>
+    <string name="label_deadhead_miles">Miglia a Vuoto (Deadhead)</string>
+    <string name="label_gross_pay">Compenso Lordo ($)</string>
+    <string name="label_lumper_tolls">Lumper / Pedaggi ($)</string>
+    <string name="title_deadhead_sensitivity">Sensibilità a Vuoto</string>
+    <string name="label_origin">Origine</string>
+    <string name="label_destination">Destinazione</string>
+    <string name="label_truck_mpg">MPG Camion</string>
+    <string name="label_diesel_price">Prezzo Gasolio $/gal</string>
+    <string name="label_factor_pct" formatted="false">Fattore %</string>
+    <string name="label_daily_fixed">Costi Fissi Giorn. ($)</string>
+    <string name="label_trip_days">Giorni di Viaggio</string>
+    <string name="cost_fuel">Carburante</string>
+    <string name="cost_overhead">Spese Generali</string>
+    <string name="cost_factoring">Factoring</string>
+    <string name="cost_loaded_rpm">RPM Carico</string>
+    <string name="ai_scanner_title_pro">Scanner OCR Rate-Con &amp; Ricevute Gemini 2.5 Flash</string>
+    <string name="ai_scanner_title_free">Scanner IA Rate-Con &amp; Ricevute (Pro)</string>
+    <string name="ai_scanning">Scansione…</string>
+    <string name="ai_scan_pdf">Scansiona PDF</string>
+    <string name="ai_scan_photo">Scansiona Foto</string>
+    <string name="share_summary_chooser">Condividi Riepilogo Carico</string>
+    <string name="cd_share_summary">Condividi riepilogo</string>
+    <string name="action_share">Condividi</string>
+
+    <string name="ifta_header_title">Registro Trimestrale IFTA Miglia &amp; Carburante</string>
+    <string name="ifta_quarter_pro_format">%1$s (Pro)</string>
+    <string name="ifta_stat_total_miles">Miglia Totali</string>
+    <string name="ifta_stat_fuel_purchased">Carburante Acquistato</string>
+    <string name="ifta_stat_net_spread">Bilancio IFTA Netto</string>
+    <string name="ifta_export_pdf_pro">Esporta PDF Commercialista &amp; P&amp;L</string>
+    <string name="ifta_export_pdf_free">Pacchetto PDF IFTA &amp; P&amp;L Commercialista (Pro)</string>
+    <string name="ifta_share_report_chooser">Condividi Report IFTA</string>
+    <string name="ifta_empty_title">Nessun chilometraggio o sosta carburante registrati per %1$s.</string>
+    <string name="ifta_empty_subtitle">Tocca Registra Sosta per inserire contachilometri e galloni di gasolio.</string>
+    <string name="ifta_state_spread_header">Bilancio Fiscale per Stato</string>
+    <string name="ifta_recent_entries_header">Voci Recentissime Carburante &amp; Stato (%1$d)</string>
+    <string name="ifta_status_owed">Dovuto</string>
+    <string name="ifta_status_credit">Credito</string>
+    <string name="ifta_default_station">Stazione Gasolio</string>
+    <string name="cd_delete_fuel_stop">Elimina sosta carburante</string>
+    <string name="dialog_log_fuel_title">Registra Carburante &amp; Miglia IFTA</string>
+    <string name="dialog_log_fuel_state_label">Stato (%1$s: $%2$.3f/gal)</string>
+    <string name="dialog_log_fuel_miles">Miglia nello Stato</string>
+    <string name="dialog_log_fuel_gallons">Galloni</string>
+    <string name="dialog_log_fuel_price">$/Gallone</string>
+    <string name="dialog_log_fuel_station">Autogrill / Truck Stop</string>
+    <string name="dialog_log_fuel_validation_error">Inserisci miglia o galloni di carburante validi.</string>
+    <string name="dialog_save_stop">Salva Sosta</string>
+    <string name="dialog_cancel">Annulla</string>
+
+    <string name="loads_rolling_rpm_title">RPM All-In (7 Giorni Mobili)</string>
+    <string name="loads_saved_count_format">%1$d Carichi Salvati</string>
+    <string name="loads_total_net_format">Netto Totale: $%1$.0f</string>
+    <string name="loads_search_label">Cerca città, stato o broker</string>
+    <string name="loads_lane_rankings_title">Classifica Redditività per Tratta</string>
+    <string name="loads_unlock_pro">Sblocca Pro</string>
+    <string name="loads_empty_none">Nessun carico salvato.</string>
+    <string name="loads_empty_filtered">Nessun carico corrispondente trovato.</string>
+    <string name="loads_empty_hint">Calcola un carico nella scheda Spedizione e tocca Salva Quotazione.</string>
+    <string name="loads_re_quote">Riquotare</string>
+    <string name="cd_delete_load_quote">Elimina quotazione carico</string>
+    <string name="dialog_delete_load_title">Eliminare Quotazione?</string>
+    <string name="dialog_delete_load_body">Rimuovere %1$s -> %2$s dalla cronologia locale?</string>
+    <string name="dialog_delete_confirm">Elimina</string>
+    <string name="dialog_delete_keep">Mantieni</string>
+
+    <string name="pro_active_title">DeadheadIQ Pro Attivo</string>
+    <string name="pro_upgrade_title">Passa a DeadheadIQ Pro</string>
+    <string name="pro_upgrade_subtitle">OCR rate-con &amp; carburante Gemini 2.5 Flash, pacchetto contabile IFTA PDF+CSV, classifica tratte pluriennale e cloud sync Firestore.</string>
+    <string name="settings_restore_purchases">Ripristina Acquisti</string>
+    <string name="settings_pro_preview">Anteprima Pro</string>
+    <string name="settings_best_value_format">%1$s ★ Miglior Valore</string>
+    <string name="settings_manage">Gestisci</string>
+    <string name="settings_choose">Scegli</string>
+    <string name="settings_truck_profile_title">Profilo Costi Camion &amp; Preset</string>
+    <string name="settings_default_mpg">MPG Predefinito</string>
+    <string name="settings_target_net_rpm">Target $/mi Netto</string>
+    <string name="settings_apply_rig_defaults">Salva &amp; Applica Preset</string>
+    <string name="settings_cloud_sync_title">Sincronizzazione Cloud Opzionale</string>
+    <string name="settings_signed_in_as">Accesso effettuato come %1$s</string>
+    <string name="settings_cloud_offline_desc" formatted="false">100% offline-first. Accedi facoltativamente con Google per sincronizzare carichi e soste IFTA.</string>
+    <string name="settings_google_sign_in">Accedi con Google</string>
+    <string name="settings_sync_now">Sincronizza Ora</string>
+    <string name="settings_sign_out">Disconnetti</string>
+    <string name="settings_display_contrast_title">Display Cabina &amp; Contrasto</string>
+    <string name="settings_dynamic_color">Colore Dinamico Material You</string>
+
+    <string name="widget_header_7d_rpm">DeadheadIQ · RPM 7g</string>
+    <string name="widget_floor_cpm_format">Minimo: $%1$.2f/mi CPM</string>
+    <string name="widget_log_fuel_button">+ Reg. Sosta</string>
 </resources>

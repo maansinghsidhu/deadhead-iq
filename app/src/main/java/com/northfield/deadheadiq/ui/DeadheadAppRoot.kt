@@ -24,11 +24,13 @@ import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
+import com.northfield.deadheadiq.R
 import com.northfield.deadheadiq.ui.screens.DispatchClipboardScreen
 import com.northfield.deadheadiq.ui.screens.IftaLedgerScreen
 import com.northfield.deadheadiq.ui.screens.LoadHistoryScreen
@@ -82,17 +84,18 @@ private fun DeadheadBottomBar(
 ) {
     NavigationBar {
         DispatchTab.entries.forEach { tab ->
-            val icon = when (tab) {
-                DispatchTab.DISPATCH -> Icons.Default.Speed
-                DispatchTab.IFTA -> Icons.Default.LocalGasStation
-                DispatchTab.LOADS -> Icons.Default.History
-                DispatchTab.SETTINGS -> Icons.Default.Build
+            val (icon, labelRes) = when (tab) {
+                DispatchTab.DISPATCH -> Icons.Default.Speed to R.string.nav_dispatch
+                DispatchTab.IFTA -> Icons.Default.LocalGasStation to R.string.nav_ifta
+                DispatchTab.LOADS -> Icons.Default.History to R.string.nav_loads
+                DispatchTab.SETTINGS -> Icons.Default.Build to R.string.nav_settings
             }
+            val labelText = stringResource(labelRes)
             NavigationBarItem(
                 selected = selectedTab == tab,
                 onClick = { onSelectTab(tab) },
-                icon = { Icon(icon, contentDescription = tab.label) },
-                label = { Text(tab.label) },
+                icon = { Icon(icon, contentDescription = labelText) },
+                label = { Text(labelText) },
                 modifier = Modifier.testTag("nav_${tab.route}"),
             )
         }

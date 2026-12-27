@@ -35,6 +35,7 @@ import androidx.glance.text.Text
 import androidx.glance.text.TextStyle
 import androidx.glance.unit.ColorProvider
 import com.northfield.deadheadiq.MainActivity
+import com.northfield.deadheadiq.R
 import java.util.Locale
 
 object WidgetKeys {
@@ -100,7 +101,7 @@ private fun DeadheadWidgetContent(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Text(
-                text = "DeadheadIQ · 7d RPM",
+                text = context.getString(R.string.widget_header_7d_rpm),
                 style = TextStyle(
                     color = ColorProvider(Color(0xFFB3C0CC)),
                     fontSize = 12.sp,
@@ -118,7 +119,7 @@ private fun DeadheadWidgetContent(
             ),
         )
         Text(
-            text = String.format(Locale.US, "Floor: $%.2f/mi CPM", breakEvenCpm),
+            text = context.getString(R.string.widget_floor_cpm_format, breakEvenCpm),
             style = TextStyle(
                 color = ColorProvider(Color(0xFF5AC2E8)),
                 fontSize = 12.sp,
@@ -134,7 +135,7 @@ private fun DeadheadWidgetContent(
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             Text(
-                text = "+ Log Fuel Stop",
+                text = context.getString(R.string.widget_log_fuel_button),
                 style = TextStyle(
                     color = ColorProvider(Color(0xFFFFFFFF)),
                     fontSize = 12.sp,

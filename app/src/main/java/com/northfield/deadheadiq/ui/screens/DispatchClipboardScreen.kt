@@ -39,9 +39,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
+import com.northfield.deadheadiq.R
 import com.northfield.deadheadiq.data.billing.AppTier
 import com.northfield.deadheadiq.domain.LoadCalculationResult
 import com.northfield.deadheadiq.domain.RpmCalculator
@@ -129,7 +131,7 @@ private fun DispatchPrimaryInputs(
         ClipboardNumericField(
             value = form.loadedMilesText,
             onValueChange = { onFormChange(form.copy(loadedMilesText = it)) },
-            label = "Loaded Mi",
+            label = stringResource(R.string.label_loaded_miles),
             modifier = Modifier
                 .weight(1f)
                 .testTag("loaded_miles_input"),
@@ -137,7 +139,7 @@ private fun DispatchPrimaryInputs(
         ClipboardNumericField(
             value = form.deadheadMilesText,
             onValueChange = { onFormChange(form.copy(deadheadMilesText = it)) },
-            label = "Deadhead Mi",
+            label = stringResource(R.string.label_deadhead_miles),
             modifier = Modifier
                 .weight(1f)
                 .testTag("deadhead_miles_input"),
@@ -151,7 +153,7 @@ private fun DispatchPrimaryInputs(
         ClipboardNumericField(
             value = form.grossLinehaulText,
             onValueChange = { onFormChange(form.copy(grossLinehaulText = it)) },
-            label = "Gross Pay ($)",
+            label = stringResource(R.string.label_gross_pay),
             modifier = Modifier
                 .weight(1f)
                 .testTag("gross_linehaul_input"),
@@ -159,7 +161,7 @@ private fun DispatchPrimaryInputs(
         ClipboardNumericField(
             value = form.lumperTollsText,
             onValueChange = { onFormChange(form.copy(lumperTollsText = it)) },
-            label = "Lumper/Tolls ($)",
+            label = stringResource(R.string.label_lumper_tolls),
             modifier = Modifier
                 .weight(1f)
                 .testTag("lumper_tolls_input"),
@@ -185,7 +187,7 @@ private fun DeadheadSensitivityCard(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween,
             ) {
-                Text(text = "Deadhead Sensitivity", style = MaterialTheme.typography.titleMedium)
+                Text(text = stringResource(R.string.title_deadhead_sensitivity), style = MaterialTheme.typography.titleMedium)
                 Text(
                     text = String.format(
                         Locale.US,
@@ -231,7 +233,7 @@ private fun DispatchRouteAndRigInputs(
         OutlinedTextField(
             value = form.origin,
             onValueChange = { onFormChange(form.copy(origin = it)) },
-            label = { Text("Origin") },
+            label = { Text(stringResource(R.string.label_origin)) },
             singleLine = true,
             modifier = Modifier
                 .weight(1f)
@@ -240,7 +242,7 @@ private fun DispatchRouteAndRigInputs(
         OutlinedTextField(
             value = form.destination,
             onValueChange = { onFormChange(form.copy(destination = it)) },
-            label = { Text("Destination") },
+            label = { Text(stringResource(R.string.label_destination)) },
             singleLine = true,
             modifier = Modifier
                 .weight(1f)
@@ -255,19 +257,19 @@ private fun DispatchRouteAndRigInputs(
         ClipboardNumericField(
             value = form.mpgText,
             onValueChange = { onFormChange(form.copy(mpgText = it)) },
-            label = "Truck MPG",
+            label = stringResource(R.string.label_truck_mpg),
             modifier = Modifier.weight(1f),
         )
         ClipboardNumericField(
             value = form.dieselPriceText,
             onValueChange = { onFormChange(form.copy(dieselPriceText = it)) },
-            label = "Diesel $/gal",
+            label = stringResource(R.string.label_diesel_price),
             modifier = Modifier.weight(1f),
         )
         ClipboardNumericField(
             value = form.factoringPctText,
             onValueChange = { onFormChange(form.copy(factoringPctText = it)) },
-            label = "Factor %",
+            label = stringResource(R.string.label_factor_pct),
             modifier = Modifier.weight(1f),
         )
     }
@@ -279,13 +281,13 @@ private fun DispatchRouteAndRigInputs(
         ClipboardNumericField(
             value = form.dailyOverheadText,
             onValueChange = { onFormChange(form.copy(dailyOverheadText = it)) },
-            label = "Daily Fixed ($)",
+            label = stringResource(R.string.label_daily_fixed),
             modifier = Modifier.weight(1f),
         )
         ClipboardNumericField(
             value = form.tripDaysText,
             onValueChange = { onFormChange(form.copy(tripDaysText = it)) },
-            label = "Trip Days",
+            label = stringResource(R.string.label_trip_days),
             modifier = Modifier.weight(1f),
         )
     }
@@ -303,10 +305,15 @@ private fun CostBreakdownStrip(result: LoadCalculationResult) {
                 .padding(12.dp),
             horizontalArrangement = Arrangement.spacedBy(6.dp),
         ) {
-            CostCell("Fuel", result.fuelCost, modifier = Modifier.weight(1f))
-            CostCell("Overhead", result.overheadCost, modifier = Modifier.weight(1f))
-            CostCell("Factoring", result.factoringFee, modifier = Modifier.weight(1f))
-            CostCell("Loaded RPM", result.loadedOnlyRpm, modifier = Modifier.weight(1f), isRate = true)
+            CostCell(stringResource(R.string.cost_fuel), result.fuelCost, modifier = Modifier.weight(1f))
+            CostCell(stringResource(R.string.cost_overhead), result.overheadCost, modifier = Modifier.weight(1f))
+            CostCell(stringResource(R.string.cost_factoring), result.factoringFee, modifier = Modifier.weight(1f))
+            CostCell(
+                label = stringResource(R.string.cost_loaded_rpm),
+                amount = result.loadedOnlyRpm,
+                modifier = Modifier.weight(1f),
+                isRate = true,
+            )
         }
     }
 }
@@ -340,9 +347,9 @@ private fun AiScannerCard(
                 )
                 Text(
                     text = if (tier == AppTier.PRO) {
-                        "Gemini 2.5 Flash Rate-Con & Receipt Scanner"
+                        stringResource(R.string.ai_scanner_title_pro)
                     } else {
-                        "Rate-Con & Receipt AI Scanner (Pro)"
+                        stringResource(R.string.ai_scanner_title_free)
                     },
                     style = MaterialTheme.typography.titleMedium,
                 )
@@ -367,7 +374,13 @@ private fun AiScannerCard(
                         .sizeIn(minHeight = 48.dp)
                         .testTag("scan_ratecon_pdf_button"),
                 ) {
-                    Text(if (isAiExtracting) "Scanning..." else "Scan PDF")
+                    Text(
+                        if (isAiExtracting) {
+                            stringResource(R.string.ai_scanning)
+                        } else {
+                            stringResource(R.string.ai_scan_pdf)
+                        },
+                    )
                 }
                 OutlinedButton(
                     onClick = onScanPhoto,
@@ -377,7 +390,7 @@ private fun AiScannerCard(
                         .sizeIn(minHeight = 48.dp)
                         .testTag("scan_receipt_photo_button"),
                 ) {
-                    Text("Scan Photo")
+                    Text(stringResource(R.string.ai_scan_photo))
                 }
             }
         }
@@ -395,6 +408,7 @@ private fun DispatchActionRow(
         modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.spacedBy(10.dp),
     ) {
+        val shareChooserTitle = stringResource(R.string.share_summary_chooser)
         Button(
             onClick = onSaveLoadQuote,
             modifier = Modifier
@@ -404,7 +418,7 @@ private fun DispatchActionRow(
         ) {
             Icon(Icons.Default.BookmarkAdd, contentDescription = null)
             Spacer(modifier = Modifier.padding(horizontal = 4.dp))
-            Text("Save Load Quote")
+            Text(stringResource(R.string.save_load_cta))
         }
 
         OutlinedButton(
@@ -414,16 +428,16 @@ private fun DispatchActionRow(
                     type = "text/plain"
                     putExtra(Intent.EXTRA_TEXT, summary)
                 }
-                context.startActivity(Intent.createChooser(sendIntent, "Share Load Summary"))
+                context.startActivity(Intent.createChooser(sendIntent, shareChooserTitle))
             },
             modifier = Modifier
                 .weight(1f)
                 .sizeIn(minHeight = 50.dp)
                 .testTag("share_summary_button"),
         ) {
-            Icon(Icons.Default.Share, contentDescription = "Share summary")
+            Icon(Icons.Default.Share, contentDescription = stringResource(R.string.cd_share_summary))
             Spacer(modifier = Modifier.padding(horizontal = 3.dp))
-            Text("Share")
+            Text(stringResource(R.string.action_share))
         }
     }
 }
