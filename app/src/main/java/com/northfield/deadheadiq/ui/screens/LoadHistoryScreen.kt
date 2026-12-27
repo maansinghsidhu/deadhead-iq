@@ -32,10 +32,14 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.northfield.deadheadiq.data.billing.AppTier
@@ -54,8 +58,11 @@ fun LoadHistoryScreen(
     onRequirePro: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    var searchQuery by remember { mutableStateOf("") }
-    var pendingDelete by remember { mutableStateOf<LoadQuoteEntity?>(null) }
+    var searchQuery by rememberSaveable { mutableStateOf("") }
+    var pendingDeleteId by rememberSaveable { mutableStateOf<String?>(null) }
+    val pendingDelete = remember(quotes, pendingDeleteId) {
+        pendingDeleteId?.let { id -> quotes.firstOrNull { it.id == id } }
+    }
 
     val filtered = remember(quotes, searchQuery) {
         if (searchQuery.isBlank()) {
@@ -99,7 +106,7 @@ fun LoadHistoryScreen(
                 SavedLoadCard(
                     quote = quote,
                     onReQuote = { onLoadIntoCalculator(quote) },
-                    onRequestDelete = { pendingDelete = quote },
+                    onRequestDelete = { pendingDeleteId = quote.id },
                 )
             }
         }
@@ -109,10 +116,10 @@ fun LoadHistoryScreen(
     pendingDelete?.let { quote ->
         DeleteLoadConfirmDialog(
             quote = quote,
-            onDismiss = { pendingDelete = null },
+            onDismiss = { pendingDeleteId = null },
             onConfirmDelete = {
                 onDeleteLoadQuote(quote.id)
-                pendingDelete = null
+                pendingDeleteId = null
             },
         )
     }
@@ -132,10 +139,10 @@ private fun RollingRpmBanner(
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(14.dp),
-            horizontalArrangement = Arrangement.SpaceBetween,
+            horizontalArrangement = Arrangement.spacedBy(10.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Column {
+            Column(modifier = Modifier.weight(1f)) {
                 Text(
                     text = "Rolling 7-Day All-In RPM",
                     style = MaterialTheme.typography.labelMedium,
@@ -284,13 +291,14 @@ private fun SavedLoadCard(
             }
             Row(
                 modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Text(
                     text = String.format(Locale.US, "All-In $%.2f/mi · Net $%.0f", quote.effectiveAllInRpm, quote.netProfit),
                     style = MaterialTheme.typography.titleMedium,
                     color = MaterialTheme.colorScheme.tertiary,
+                    modifier = Modifier.weight(1f),
                 )
                 Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                     OutlinedButton(onClick = onReQuote, modifier = Modifier.sizeIn(minHeight = 48.dp)) {
@@ -305,6 +313,7 @@ private fun SavedLoadCard(
     }
 }
 
+@OptIn(ExperimentalComposeUiApi::class)
 @Composable
 private fun DeleteLoadConfirmDialog(
     quote: LoadQuoteEntity,
@@ -313,6 +322,7 @@ private fun DeleteLoadConfirmDialog(
 ) {
     AlertDialog(
         onDismissRequest = onDismiss,
+        modifier = Modifier.semantics { testTagsAsResourceId = true },
         title = { Text("Delete Load Quote?") },
         text = { Text("Remove ${quote.origin} -> ${quote.destination} from your local history?") },
         confirmButton = { Button(onClick = onConfirmDelete) { Text("Delete") } },

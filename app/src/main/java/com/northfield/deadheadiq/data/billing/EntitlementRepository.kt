@@ -328,14 +328,20 @@ class PlayBillingEntitlementRepository(
             .build()
 
         billingClient.queryPurchasesAsync(subsParams) { subsResult, subsPurchases ->
-            if (subsResult.responseCode == BillingClient.BillingResponseCode.OK) {
+            val subsOk = subsResult.responseCode == BillingClient.BillingResponseCode.OK
+            if (subsOk) {
                 collected.addAll(subsPurchases)
             }
             billingClient.queryPurchasesAsync(inappParams) { inappResult, inappPurchases ->
-                if (inappResult.responseCode == BillingClient.BillingResponseCode.OK) {
+                val inappOk = inappResult.responseCode == BillingClient.BillingResponseCode.OK
+                if (inappOk) {
                     collected.addAll(inappPurchases)
                 }
-                processPurchases(collected, userTriggered)
+                if (subsOk && inappOk) {
+                    processPurchases(collected, userTriggered)
+                } else if (userTriggered) {
+                    _statusMessage.value = "Could not verify Play purchases right now; keeping current status."
+                }
             }
         }
     }
@@ -356,7 +362,11 @@ class PlayBillingEntitlementRepository(
             val ackParams = AcknowledgePurchaseParams.newBuilder()
                 .setPurchaseToken(purchase.purchaseToken)
                 .build()
-            billingClient.acknowledgePurchase(ackParams) { }
+            billingClient.acknowledgePurchase(ackParams) { ackResult ->
+                if (ackResult.responseCode != BillingClient.BillingResponseCode.OK) {
+                    _statusMessage.value = "Purchase acknowledgement deferred (${ackResult.responseCode}); will retry."
+                }
+            }
         }
 
         if (pending) {

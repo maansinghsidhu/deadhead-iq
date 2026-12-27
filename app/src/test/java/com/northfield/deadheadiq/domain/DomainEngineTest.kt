@@ -1,6 +1,7 @@
 package com.northfield.deadheadiq.domain
 
 import com.google.common.truth.Truth.assertThat
+import com.northfield.deadheadiq.ui.screens.sanitizeDecimalInput
 import org.junit.Test
 
 class DomainEngineTest {
@@ -118,5 +119,11 @@ class DomainEngineTest {
         )
         assertThat(curve).hasSize(6)
         assertThat(curve.first().second).isGreaterThan(curve.last().second)
+    }
+
+    @Test
+    fun `sanitizeDecimalInput strips non-digits and extra decimal points`() {
+        assertThat(sanitizeDecimalInput("12.3.4abc5")).isEqualTo("12.345")
+        assertThat(sanitizeDecimalInput("..90")).isEqualTo(".90")
     }
 }

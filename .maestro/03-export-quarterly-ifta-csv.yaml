@@ -1,0 +1,58 @@
+appId: com.northfield.deadheadiq
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible:
+      id: "nav_ifta"
+    timeout: 15000
+- tapOn:
+    id: "nav_ifta"
+- extendedWaitUntil:
+    visible:
+      id: "add_fuel_stop_button"
+    timeout: 10000
+- tapOn:
+    id: "add_fuel_stop_button"
+- extendedWaitUntil:
+    visible:
+      id: "state_chip_OH"
+    timeout: 10000
+- tapOn:
+    id: "state_chip_OH"
+- tapOn:
+    id: "save_fuel_stop_button"
+- extendedWaitUntil:
+    visible:
+      id: "export_ifta_csv_button"
+    timeout: 10000
+- tapOn:
+    id: "export_ifta_csv_button"
+- extendedWaitUntil:
+    visible:
+      id: "export_status_banner"
+    timeout: 10000
+- assertVisible: ".*CSV ready.*"
+- tapOn:
+    id: "nav_settings"
+- scrollUntilVisible:
+    element:
+      id: "pro_preview_switch"
+    direction: DOWN
+    timeout: 10000
+- tapOn:
+    id: "pro_preview_switch"
+- tapOn:
+    id: "nav_ifta"
+- extendedWaitUntil:
+    visible:
+      id: "export_ifta_pdf_button"
+    timeout: 10000
+- tapOn:
+    id: "export_ifta_pdf_button"
+- extendedWaitUntil:
+    visible:
+      id: "export_status_banner"
+    timeout: 10000
+- assertVisible: ".*PDF ready.*"
+- takeScreenshot: "03-export-quarterly-ifta-csv"

@@ -33,3 +33,18 @@ data class DispatchFormState(
         targetNetRpm = targetNetRpm,
     )
 }
+
+fun sanitizeDecimalInput(raw: String): String {
+    var seenDot = false
+    return buildString(raw.length) {
+        for (ch in raw) {
+            when {
+                ch.isDigit() -> append(ch)
+                ch == '.' && !seenDot -> {
+                    seenDot = true
+                    append(ch)
+                }
+            }
+        }
+    }
+}

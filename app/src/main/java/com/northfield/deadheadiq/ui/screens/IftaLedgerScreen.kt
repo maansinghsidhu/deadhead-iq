@@ -14,8 +14,10 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.sizeIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.DeleteOutline
@@ -39,10 +41,14 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
@@ -178,10 +184,14 @@ private fun IftaSummaryCard(
                 .padding(14.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
-            Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                SummaryStat("Total Miles", String.format(Locale.US, "%.0f mi", summary.totalMiles))
-                SummaryStat("Fuel Purchased", String.format(Locale.US, "%.1f gal", summary.totalGallons))
-                SummaryStat("Net IFTA Spread", String.format(Locale.US, "$%.2f", summary.totalNetTaxSpreadDollars))
+            Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                SummaryStat("Total Miles", String.format(Locale.US, "%.0f mi", summary.totalMiles), Modifier.weight(1f))
+                SummaryStat("Fuel Purchased", String.format(Locale.US, "%.1f gal", summary.totalGallons), Modifier.weight(1f))
+                SummaryStat(
+                    "Net IFTA Spread",
+                    String.format(Locale.US, "$%.2f", summary.totalNetTaxSpreadDollars),
+                    Modifier.weight(1f),
+                )
             }
             Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 Button(
@@ -398,44 +408,72 @@ private fun FuelStopCard(
     }
 }
 
+@OptIn(ExperimentalComposeUiApi::class)
 @Composable
 private fun LogFuelStopDialog(
     onDismiss: () -> Unit,
     onSave: (stateCode: String, miles: Double, gallons: Double, pricePerGal: Double, station: String) -> Unit,
 ) {
-    var stateCode by remember { mutableStateOf("TX") }
-    var milesText by remember { mutableStateOf("320") }
-    var gallonsText by remember { mutableStateOf("65") }
-    var priceText by remember { mutableStateOf("3.85") }
-    var stationText by remember { mutableStateOf("") }
+    var stateCode by rememberSaveable { mutableStateOf("TX") }
+    var milesText by rememberSaveable { mutableStateOf("320") }
+    var gallonsText by rememberSaveable { mutableStateOf("65") }
+    var priceText by rememberSaveable { mutableStateOf("3.85") }
+    var stationText by rememberSaveable { mutableStateOf("") }
+    var validationError by rememberSaveable { mutableStateOf<String?>(null) }
 
     AlertDialog(
         onDismissRequest = onDismiss,
+        modifier = Modifier.semantics { testTagsAsResourceId = true },
         title = { Text("Log IFTA Fuel & State Miles") },
         text = {
-            FuelStopDialogFields(
-                stateCode = stateCode,
-                milesText = milesText,
-                gallonsText = gallonsText,
-                priceText = priceText,
-                stationText = stationText,
-                onStateChange = { stateCode = it },
-                onMilesChange = { milesText = it },
-                onGallonsChange = { gallonsText = it },
-                onPriceChange = { priceText = it },
-                onStationChange = { stationText = it },
-            )
+            Column(
+                modifier = Modifier.verticalScroll(rememberScrollState()),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                FuelStopDialogFields(
+                    stateCode = stateCode,
+                    milesText = milesText,
+                    gallonsText = gallonsText,
+                    priceText = priceText,
+                    stationText = stationText,
+                    onStateChange = { stateCode = it },
+                    onMilesChange = {
+                        milesText = it
+                        validationError = null
+                    },
+                    onGallonsChange = {
+                        gallonsText = it
+                        validationError = null
+                    },
+                    onPriceChange = { priceText = it },
+                    onStationChange = { stationText = it },
+                )
+                validationError?.let { errorMsg ->
+                    Text(
+                        text = errorMsg,
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.error,
+                    )
+                }
+            }
         },
         confirmButton = {
             Button(
                 onClick = {
-                    onSave(
-                        stateCode.ifBlank { "TX" },
-                        milesText.toDoubleOrNull() ?: 0.0,
-                        gallonsText.toDoubleOrNull() ?: 0.0,
-                        priceText.toDoubleOrNull() ?: 3.85,
-                        stationText.trim(),
-                    )
+                    val parsedMiles = milesText.toDoubleOrNull() ?: 0.0
+                    val parsedGallons = gallonsText.toDoubleOrNull() ?: 0.0
+                    val parsedPrice = priceText.toDoubleOrNull() ?: 3.85
+                    if (parsedMiles <= 0.0 && parsedGallons <= 0.0) {
+                        validationError = "Enter positive state miles or fuel gallons."
+                    } else {
+                        onSave(
+                            stateCode.ifBlank { "TX" },
+                            parsedMiles,
+                            parsedGallons,
+                            parsedPrice,
+                            stationText.trim(),
+                        )
+                    }
                 },
                 modifier = Modifier.testTag("save_fuel_stop_button"),
             ) {
@@ -484,7 +522,7 @@ private fun FuelStopDialogFields(
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             OutlinedTextField(
                 value = milesText,
-                onValueChange = { onMilesChange(it.filter { c -> c.isDigit() || c == '.' }) },
+                onValueChange = { onMilesChange(sanitizeDecimalInput(it)) },
                 label = { Text("State Miles") },
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                 singleLine = true,
@@ -494,7 +532,7 @@ private fun FuelStopDialogFields(
             )
             OutlinedTextField(
                 value = gallonsText,
-                onValueChange = { onGallonsChange(it.filter { c -> c.isDigit() || c == '.' }) },
+                onValueChange = { onGallonsChange(sanitizeDecimalInput(it)) },
                 label = { Text("Gallons") },
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                 singleLine = true,
@@ -506,7 +544,7 @@ private fun FuelStopDialogFields(
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             OutlinedTextField(
                 value = priceText,
-                onValueChange = { onPriceChange(it.filter { c -> c.isDigit() || c == '.' }) },
+                onValueChange = { onPriceChange(sanitizeDecimalInput(it)) },
                 label = { Text("$/Gallon") },
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                 singleLine = true,
@@ -531,8 +569,9 @@ private fun FuelStopDialogFields(
 private fun SummaryStat(
     label: String,
     value: String,
+    modifier: Modifier = Modifier,
 ) {
-    Column {
+    Column(modifier = modifier) {
         Text(text = label, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
         Text(text = value, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
     }

@@ -12,8 +12,9 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.sizeIn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.FilledTonalIconButton
@@ -66,7 +67,7 @@ fun ProfitTachometerDeck(
 ) {
     val gradeColor = when (profitGrade) {
         LoadProfitGrade.A_PLUS, LoadProfitGrade.A -> MaterialTheme.colorScheme.tertiary
-        LoadProfitGrade.B, LoadProfitGrade.C -> SafetyAmberGauge
+        LoadProfitGrade.B, LoadProfitGrade.C -> MaterialTheme.colorScheme.primary
         LoadProfitGrade.PASS -> MaterialTheme.colorScheme.error
     }
 
@@ -113,10 +114,10 @@ private fun TachometerTopReadout(
 ) {
     Row(
         modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.SpaceBetween,
+        horizontalArrangement = Arrangement.spacedBy(10.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Column {
+        Column(modifier = Modifier.weight(1f)) {
             Text(
                 text = "ALL-IN RPM",
                 style = MaterialTheme.typography.labelMedium,
@@ -198,7 +199,8 @@ private fun TachometerArcBox(
     Box(
         modifier = Modifier
             .fillMaxWidth()
-            .height(142.dp)
+            .height(152.dp)
+            .heightIn(min = 148.dp)
             .testTag("profit_tachometer_canvas"),
         contentAlignment = Alignment.BottomCenter,
     ) {
@@ -343,13 +345,14 @@ private fun TargetRpmStepperRow(
         modifier = Modifier
             .fillMaxWidth()
             .padding(top = 4.dp),
-        horizontalArrangement = Arrangement.SpaceBetween,
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Text(
             text = String.format(Locale.US, "Target Net Needle: $%.2f/mi", targetNetRpm),
             style = MaterialTheme.typography.labelLarge,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.weight(1f),
         )
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             FilledTonalIconButton(

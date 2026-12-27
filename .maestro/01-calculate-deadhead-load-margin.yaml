@@ -1,0 +1,56 @@
+appId: com.northfield.deadheadiq
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible:
+      id: "profit_tachometer_canvas"
+    timeout: 15000
+- assertVisible:
+    id: "tachometer_all_in_rpm"
+- assertVisible:
+    id: "tachometer_grade_badge"
+- tapOn:
+    id: "target_rpm_plus"
+- assertVisible:
+    id: "tachometer_counter_offer"
+- tapOn:
+    id: "loaded_miles_input"
+- eraseText: 10
+- inputText: "600"
+- hideKeyboard
+- tapOn:
+    id: "deadhead_miles_input"
+- eraseText: 10
+- inputText: "150"
+- hideKeyboard
+- tapOn:
+    id: "gross_linehaul_input"
+- eraseText: 10
+- inputText: "2400"
+- hideKeyboard
+- scrollUntilVisible:
+    element:
+      id: "destination_input"
+    direction: DOWN
+    timeout: 10000
+- tapOn:
+    id: "destination_input"
+- eraseText: 20
+- inputText: "Chicago, IL"
+- hideKeyboard
+- scrollUntilVisible:
+    element:
+      id: "save_load_button"
+    direction: DOWN
+    timeout: 10000
+- tapOn:
+    id: "save_load_button"
+- tapOn:
+    id: "nav_loads"
+- extendedWaitUntil:
+    visible:
+      id: "load_history_search"
+    timeout: 10000
+- assertVisible: ".*Chicago, IL.*"
+- takeScreenshot: "01-calculate-deadhead-load-margin"

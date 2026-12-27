@@ -111,10 +111,20 @@ class DispatchExporter(private val context: Context) {
     ) {
         val document = PdfDocument()
         try {
-            val pageInfo = PdfDocument.PageInfo.Builder(595, 842, 1).create()
-            val page = document.startPage(pageInfo)
-            drawAccountantPage(page.canvas, summary, quotes)
-            document.finishPage(page)
+            val rowChunks = summary.rows.chunked(24).ifEmpty { listOf(emptyList()) }
+            rowChunks.forEachIndexed { idx, chunk ->
+                val pageInfo = PdfDocument.PageInfo.Builder(595, 842, idx + 1).create()
+                val page = document.startPage(pageInfo)
+                drawAccountantPage(
+                    canvas = page.canvas,
+                    summary = summary,
+                    rows = chunk,
+                    quotes = quotes,
+                    isFirstPage = idx == 0,
+                    isLastPage = idx == rowChunks.lastIndex,
+                )
+                document.finishPage(page)
+            }
             file.outputStream().use { out ->
                 document.writeTo(out)
             }
@@ -126,7 +136,10 @@ class DispatchExporter(private val context: Context) {
     private fun drawAccountantPage(
         canvas: android.graphics.Canvas,
         summary: IftaQuarterSummary,
+        rows: List<com.northfield.deadheadiq.domain.IftaStateRow>,
         quotes: List<LoadQuoteEntity>,
+        isFirstPage: Boolean,
+        isLastPage: Boolean,
     ) {
         val headerPaint = Paint().apply {
             color = Color.rgb(179, 71, 0)
@@ -144,27 +157,29 @@ class DispatchExporter(private val context: Context) {
         }
 
         var y = 48f
-        canvas.drawText("DeadheadIQ — Accountant Quarterly IFTA & P&L Report", 40f, y, headerPaint)
-        y += 24f
-        canvas.drawText(
-            String.format(
-                Locale.US,
-                "Quarter: %s | Total Miles: %.1f | Fuel Gal: %.2f | Fleet MPG: %.2f | Net IFTA: $%.2f",
-                summary.quarterId,
-                summary.totalMiles,
-                summary.totalGallons,
-                summary.fleetMpg,
-                summary.totalNetTaxSpreadDollars,
-            ),
-            40f,
-            y,
-            bodyPaint,
-        )
-        y += 28f
+        if (isFirstPage) {
+            canvas.drawText("DeadheadIQ — Accountant Quarterly IFTA & P&L Report", 40f, y, headerPaint)
+            y += 24f
+            canvas.drawText(
+                String.format(
+                    Locale.US,
+                    "Quarter: %s | Total Miles: %.1f | Fuel Gal: %.2f | Fleet MPG: %.2f | Net IFTA: $%.2f",
+                    summary.quarterId,
+                    summary.totalMiles,
+                    summary.totalGallons,
+                    summary.fleetMpg,
+                    summary.totalNetTaxSpreadDollars,
+                ),
+                40f,
+                y,
+                bodyPaint,
+            )
+            y += 28f
+        }
         canvas.drawText("State-by-State IFTA Jurisdiction Breakdown", 40f, y, titlePaint)
         y += 18f
 
-        summary.rows.take(24).forEach { row ->
+        rows.forEach { row ->
             canvas.drawText(
                 String.format(
                     Locale.US,
@@ -184,17 +199,19 @@ class DispatchExporter(private val context: Context) {
             y += 16f
         }
 
-        y += 18f
-        val totalGross = quotes.sumOf { it.grossLinehaul }
-        val totalNet = quotes.sumOf { it.netProfit }
-        canvas.drawText("Load Profit & Loss Summary (${quotes.size} Recorded Loads)", 40f, y, titlePaint)
-        y += 18f
-        canvas.drawText(
-            String.format(Locale.US, "Gross Linehaul: $%.2f | Total Net Profit: $%.2f", totalGross, totalNet),
-            40f,
-            y,
-            bodyPaint,
-        )
+        if (isLastPage) {
+            y += 18f
+            val totalGross = quotes.sumOf { it.grossLinehaul }
+            val totalNet = quotes.sumOf { it.netProfit }
+            canvas.drawText("Load Profit & Loss Summary (${quotes.size} Recorded Loads)", 40f, y, titlePaint)
+            y += 18f
+            canvas.drawText(
+                String.format(Locale.US, "Gross Linehaul: $%.2f | Total Net Profit: $%.2f", totalGross, totalNet),
+                40f,
+                y,
+                bodyPaint,
+            )
+        }
     }
 
     private fun buildMinimalFallbackPdf(
