@@ -137,6 +137,13 @@ ksp {
     arg("room.incremental", "true")
 }
 
+// Prevent concurrent Room exportSchema writes between debug and release KSP tasks.
+tasks.configureEach {
+    if (name == "kspReleaseKotlin") {
+        mustRunAfter("kspDebugKotlin")
+    }
+}
+
 spotless {
     kotlin {
         target("src/**/*.kt")
