@@ -1,6 +1,7 @@
 package com.northfield.deadheadiq.ui
 
 import android.app.Application
+import android.content.Context
 import android.net.Uri
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
@@ -18,6 +19,7 @@ import com.northfield.deadheadiq.data.preferences.UserPreferencesRepository
 import com.northfield.deadheadiq.data.preferences.UserPreferencesSnapshot
 import com.northfield.deadheadiq.data.sync.CloudAuthState
 import com.northfield.deadheadiq.data.sync.CloudSyncRepository
+import com.northfield.deadheadiq.domain.ExtractedDispatchDocument
 import com.northfield.deadheadiq.domain.IftaQuarterSummary
 import com.northfield.deadheadiq.domain.IftaStateTripEntry
 import com.northfield.deadheadiq.domain.IftaTaxEngine
@@ -95,50 +97,25 @@ class DeadheadViewModel(application: Application) : AndroidViewModel(application
     private val _snackbarMessage = MutableStateFlow<String?>(null)
     val snackbarMessage: StateFlow<String?> = _snackbarMessage.asStateFlow()
 
-    val calculationResult: StateFlow<LoadCalculationResult> = combine(
-        _dispatchForm,
-        preferences,
-    ) { form, _ ->
+    val calculationResult: StateFlow<LoadCalculationResult> = combine(_dispatchForm, preferences) { form, _ ->
         RpmCalculator.calculate(form.toInput())
-    }.stateIn(
-        viewModelScope,
-        SharingStarted.Eagerly,
-        RpmCalculator.calculate(DispatchFormState().toInput()),
-    )
+    }.stateIn(viewModelScope, SharingStarted.Eagerly, RpmCalculator.calculate(DispatchFormState().toInput()))
 
-    val activeQuarterFuelStops: StateFlow<List<IftaFuelStopEntity>> = combine(
-        allFuelStops,
-        preferences,
-    ) { stops, prefs ->
+    val activeQuarterFuelStops: StateFlow<List<IftaFuelStopEntity>> = combine(allFuelStops, preferences) { stops, prefs ->
         stops.filter { it.quarterId == prefs.activeQuarterId }
     }.stateIn(viewModelScope, SharingStarted.Eagerly, emptyList())
 
-    val iftaSummary: StateFlow<IftaQuarterSummary> = combine(
-        activeQuarterFuelStops,
-        preferences,
-    ) { stops, prefs ->
+    val iftaSummary: StateFlow<IftaQuarterSummary> = combine(activeQuarterFuelStops, preferences) { stops, prefs ->
         IftaTaxEngine.calculateQuarterSummary(
             quarterId = prefs.activeQuarterId,
             mpg = prefs.defaultTruckProfile.mpg,
             trips = stops.map {
-                IftaStateTripEntry(
-                    stateCode = it.stateCode,
-                    milesDriven = it.milesDriven,
-                    fuelGallonsPurchased = it.fuelGallonsPurchased,
-                    customTaxRatePerGallon = it.customTaxRatePerGallon,
-                )
+                IftaStateTripEntry(it.stateCode, it.milesDriven, it.fuelGallonsPurchased, it.customTaxRatePerGallon)
             },
         )
-    }.stateIn(
-        viewModelScope,
-        SharingStarted.Eagerly,
-        IftaTaxEngine.calculateQuarterSummary("2026-Q4", 6.8, emptyList()),
-    )
+    }.stateIn(viewModelScope, SharingStarted.Eagerly, IftaTaxEngine.calculateQuarterSummary("2026-Q4", 6.8, emptyList()))
 
-    val rolling7DayAllInRpm: StateFlow<Double> = combine(
-        loadQuotes,
-        calculationResult,
-    ) { quotes, current ->
+    val rolling7DayAllInRpm: StateFlow<Double> = combine(loadQuotes, calculationResult) { quotes, current ->
         val sevenDaysAgo = System.currentTimeMillis() - (7L * 24 * 60 * 60 * 1000)
         val recent = quotes.filter { it.createdAtEpochMs >= sevenDaysAgo }
         if (recent.isEmpty()) {
@@ -160,14 +137,7 @@ class DeadheadViewModel(application: Application) : AndroidViewModel(application
                     val tot = it.loadedMiles + it.deadheadMiles
                     if (tot > 0.0) (it.deadheadMiles / tot) * 100.0 else 0.0
                 }.average()
-                LaneProfitSummary(
-                    laneKey = lane,
-                    loadCount = items.size,
-                    avgAllInRpm = avgRpm,
-                    avgNetProfit = totalNet / items.size,
-                    avgDeadheadPct = avgDh,
-                    totalNetProfit = totalNet,
-                )
+                LaneProfitSummary(lane, items.size, avgRpm, totalNet / items.size, avgDh, totalNet)
             }
             .sortedByDescending { it.avgAllInRpm }
     }.stateIn(viewModelScope, SharingStarted.Eagerly, emptyList())
@@ -176,13 +146,13 @@ class DeadheadViewModel(application: Application) : AndroidViewModel(application
         entitlementRepository.start()
         cloudSyncRepository.refreshAuthState()
         viewModelScope.launch {
-            val snapshot = preferencesRepository.getSnapshot()
+            val profile = preferencesRepository.getSnapshot().defaultTruckProfile
             _dispatchForm.value = _dispatchForm.value.copy(
-                mpgText = snapshot.defaultTruckProfile.mpg.toString(),
-                dieselPriceText = snapshot.defaultTruckProfile.avgDieselPrice.toString(),
-                dailyOverheadText = snapshot.defaultTruckProfile.fixedDailyOverhead.toString(),
-                factoringPctText = snapshot.defaultTruckProfile.factoringPct.toString(),
-                targetNetRpm = snapshot.defaultTruckProfile.targetNetRpm,
+                mpgText = profile.mpg.toString(),
+                dieselPriceText = profile.avgDieselPrice.toString(),
+                dailyOverheadText = profile.fixedDailyOverhead.toString(),
+                factoringPctText = profile.factoringPct.toString(),
+                targetNetRpm = profile.targetNetRpm,
             )
             refreshWidget()
         }
@@ -196,10 +166,7 @@ class DeadheadViewModel(application: Application) : AndroidViewModel(application
         destinationRoute: String?,
         openFuelDialog: Boolean,
     ) {
-        val target = DispatchTab.entries.firstOrNull { it.route == destinationRoute }
-        if (target != null) {
-            _selectedTab.value = target
-        }
+        DispatchTab.entries.firstOrNull { it.route == destinationRoute }?.let { _selectedTab.value = it }
         if (openFuelDialog) {
             _selectedTab.value = DispatchTab.IFTA
             _showFuelDialog.value = true
@@ -212,8 +179,7 @@ class DeadheadViewModel(application: Application) : AndroidViewModel(application
 
     fun saveCurrentLoadQuote() {
         viewModelScope.launch {
-            val form = _dispatchForm.value
-            val input = form.toInput()
+            val input = _dispatchForm.value.toInput()
             val result = RpmCalculator.calculate(input)
             val now = System.currentTimeMillis()
             val entity = LoadQuoteEntity(
@@ -270,12 +236,8 @@ class DeadheadViewModel(application: Application) : AndroidViewModel(application
         }
     }
 
-    fun openFuelDialog() {
-        _showFuelDialog.value = true
-    }
-
-    fun dismissFuelDialog() {
-        _showFuelDialog.value = false
+    fun setFuelDialogVisible(visible: Boolean) {
+        _showFuelDialog.value = visible
     }
 
     fun logFuelStop(
@@ -286,10 +248,9 @@ class DeadheadViewModel(application: Application) : AndroidViewModel(application
         station: String,
     ) {
         viewModelScope.launch {
-            val quarter = preferences.value.activeQuarterId
             val entity = IftaFuelStopEntity(
                 id = UUID.randomUUID().toString(),
-                quarterId = quarter,
+                quarterId = preferences.value.activeQuarterId,
                 stateCode = stateCode.uppercase(),
                 milesDriven = miles,
                 fuelGallonsPurchased = gallons,
@@ -313,26 +274,23 @@ class DeadheadViewModel(application: Application) : AndroidViewModel(application
     }
 
     fun selectActiveQuarter(quarterId: String) {
-        viewModelScope.launch {
-            preferencesRepository.setActiveQuarter(quarterId)
-        }
+        viewModelScope.launch { preferencesRepository.setActiveQuarter(quarterId) }
     }
 
-    fun exportQuarterCsv() {
+    fun exportQuarterReport(asPdf: Boolean) {
         viewModelScope.launch {
             val summary = iftaSummary.value
-            val file = exporter.writeIftaCsvFile(summary)
+            val file = if (asPdf) {
+                exporter.writeAccountantPdfFile(summary, loadQuotes.value)
+            } else {
+                exporter.writeIftaCsvFile(summary)
+            }
             _lastExportFile.value = file
-            _exportStatusMessage.value = "Exported ${file.name} (${summary.rows.size} states)"
-        }
-    }
-
-    fun exportAccountantPdf() {
-        viewModelScope.launch {
-            val summary = iftaSummary.value
-            val file = exporter.writeAccountantPdfFile(summary, loadQuotes.value)
-            _lastExportFile.value = file
-            _exportStatusMessage.value = "Exported Accountant PDF: ${file.name}"
+            _exportStatusMessage.value = if (asPdf) {
+                "Exported Accountant PDF: ${file.name}"
+            } else {
+                "Exported ${file.name} (${summary.rows.size} states)"
+            }
         }
     }
 
@@ -345,46 +303,31 @@ class DeadheadViewModel(application: Application) : AndroidViewModel(application
             _aiStatusMessage.value = "Analyzing document with Gemini 2.5 Flash..."
             val result = aiExtractor.extractFromUri(uri, mimeTypeHint)
             _isAiExtracting.value = false
-            result.onSuccess { extracted ->
-                if (extracted.documentType == "FUEL_RECEIPT") {
-                    val state = extracted.fuelStateCode.ifBlank { "TX" }
-                    logFuelStop(
-                        stateCode = state,
-                        miles = 0.0,
-                        gallons = extracted.fuelGallons,
-                        pricePerGal = extracted.fuelPricePerGallon,
-                        station = "AI Receipt Import",
-                    )
-                    _aiStatusMessage.value =
-                        "Imported ${extracted.fuelGallons} gal in $state (${extracted.sourceMode})."
-                } else {
-                    _dispatchForm.value = _dispatchForm.value.copy(
-                        origin = extracted.origin.ifBlank { _dispatchForm.value.origin },
-                        destination = extracted.destination.ifBlank { _dispatchForm.value.destination },
-                        brokerName = extracted.brokerName.ifBlank { _dispatchForm.value.brokerName },
-                        loadedMilesText = if (extracted.loadedMiles > 0) {
-                            extracted.loadedMiles.toInt().toString()
-                        } else {
-                            _dispatchForm.value.loadedMilesText
-                        },
-                        deadheadMilesText = if (extracted.deadheadMiles > 0) {
-                            extracted.deadheadMiles.toInt().toString()
-                        } else {
-                            _dispatchForm.value.deadheadMilesText
-                        },
-                        grossLinehaulText = if (extracted.grossLinehaul > 0) {
-                            extracted.grossLinehaul.toInt().toString()
-                        } else {
-                            _dispatchForm.value.grossLinehaulText
-                        },
-                    )
-                    _aiStatusMessage.value =
-                        "Extracted ${extracted.origin} -> ${extracted.destination} (${extracted.sourceMode})."
-                }
-            }.onFailure { err ->
-                _aiStatusMessage.value = err.message ?: "Unable to parse document."
-            }
+            result.onSuccess { applyExtractedDocument(it) }
+                .onFailure { _aiStatusMessage.value = it.message ?: "Unable to parse document." }
         }
+    }
+
+    private fun applyExtractedDocument(extracted: ExtractedDispatchDocument) {
+        if (extracted.documentType == "FUEL_RECEIPT") {
+            val state = extracted.fuelStateCode.ifBlank { "TX" }
+            logFuelStop(state, 0.0, extracted.fuelGallons, extracted.fuelPricePerGallon, "AI Receipt Import")
+            _aiStatusMessage.value = "Imported ${extracted.fuelGallons} gal in $state (${extracted.sourceMode})."
+            return
+        }
+        val current = _dispatchForm.value
+        _dispatchForm.value = current.copy(
+            origin = extracted.origin.ifBlank { current.origin },
+            destination = extracted.destination.ifBlank { current.destination },
+            brokerName = extracted.brokerName.ifBlank { current.brokerName },
+            loadedMilesText =
+                if (extracted.loadedMiles > 0) extracted.loadedMiles.toInt().toString() else current.loadedMilesText,
+            deadheadMilesText =
+                if (extracted.deadheadMiles > 0) extracted.deadheadMiles.toInt().toString() else current.deadheadMilesText,
+            grossLinehaulText =
+                if (extracted.grossLinehaul > 0) extracted.grossLinehaul.toInt().toString() else current.grossLinehaulText,
+        )
+        _aiStatusMessage.value = "Extracted ${extracted.origin} -> ${extracted.destination} (${extracted.sourceMode})."
     }
 
     fun saveDefaultTruckProfile(profile: TruckCostProfile) {
@@ -402,33 +345,26 @@ class DeadheadViewModel(application: Application) : AndroidViewModel(application
         }
     }
 
-    fun setThemeMode(mode: ThemeModePreference) {
+    fun updateThemePreferences(
+        mode: ThemeModePreference? = null,
+        dynamicColor: Boolean? = null,
+    ) {
         viewModelScope.launch {
-            preferencesRepository.setThemeMode(mode)
+            if (mode != null) preferencesRepository.setThemeMode(mode)
+            if (dynamicColor != null) preferencesRepository.setDynamicColorEnabled(dynamicColor)
         }
     }
 
-    fun setDynamicColorEnabled(enabled: Boolean) {
+    fun handleCloudAction(
+        action: String,
+        activityContext: Context? = null,
+    ) {
         viewModelScope.launch {
-            preferencesRepository.setDynamicColorEnabled(enabled)
-        }
-    }
-
-    fun signInWithGoogle(activityContext: android.content.Context) {
-        viewModelScope.launch {
-            cloudSyncRepository.signInWithGoogle(activityContext)
-        }
-    }
-
-    fun syncCloudRecords() {
-        viewModelScope.launch {
-            cloudSyncRepository.syncRecordsToFirestore()
-        }
-    }
-
-    fun signOutCloud() {
-        viewModelScope.launch {
-            cloudSyncRepository.signOut()
+            when (action) {
+                "SIGN_IN" -> if (activityContext != null) cloudSyncRepository.signInWithGoogle(activityContext)
+                "SYNC" -> cloudSyncRepository.syncRecordsToFirestore()
+                "SIGN_OUT" -> cloudSyncRepository.signOut()
+            }
         }
     }
 

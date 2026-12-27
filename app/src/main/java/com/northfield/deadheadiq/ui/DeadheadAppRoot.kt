@@ -38,30 +38,10 @@ import com.northfield.deadheadiq.ui.theme.DeadheadIQTheme
 @OptIn(ExperimentalComposeUiApi::class)
 @Composable
 fun DeadheadAppRoot(viewModel: DeadheadViewModel) {
-    val context = LocalContext.current
     val lifecycleOwner = LocalLifecycleOwner.current
-
     val preferences by viewModel.preferences.collectAsState()
-    val tier by viewModel.tier.collectAsState()
     val selectedTab by viewModel.selectedTab.collectAsState()
-    val form by viewModel.dispatchForm.collectAsState()
-    val result by viewModel.calculationResult.collectAsState()
-    val quotes by viewModel.loadQuotes.collectAsState()
-    val rollingRpm by viewModel.rolling7DayAllInRpm.collectAsState()
-    val laneRankings by viewModel.laneRankings.collectAsState()
-    val fuelStops by viewModel.activeQuarterFuelStops.collectAsState()
-    val iftaSummary by viewModel.iftaSummary.collectAsState()
-    val showFuelDialog by viewModel.showFuelDialog.collectAsState()
-    val aiStatus by viewModel.aiStatusMessage.collectAsState()
-    val isAiExtracting by viewModel.isAiExtracting.collectAsState()
-    val lastExportFile by viewModel.lastExportFile.collectAsState()
-    val exportStatus by viewModel.exportStatusMessage.collectAsState()
     val snackbarMessage by viewModel.snackbarMessage.collectAsState()
-    val offers by viewModel.billingOffers.collectAsState()
-    val isProPreview by viewModel.isProPreviewEnabled.collectAsState()
-    val billingStatus by viewModel.billingStatusMessage.collectAsState()
-    val cloudAuthState by viewModel.cloudAuthState.collectAsState()
-
     val snackbarHostState = remember { SnackbarHostState() }
 
     DisposableEffect(lifecycleOwner) {
@@ -82,94 +62,125 @@ fun DeadheadAppRoot(viewModel: DeadheadViewModel) {
         }
     }
 
-    DeadheadIQTheme(
-        themeMode = preferences.themeMode,
-        dynamicColor = preferences.dynamicColorEnabled,
-    ) {
+    DeadheadIQTheme(themeMode = preferences.themeMode, dynamicColor = preferences.dynamicColorEnabled) {
         Scaffold(
             modifier = Modifier.semantics { testTagsAsResourceId = true },
             snackbarHost = { SnackbarHost(hostState = snackbarHostState) },
-            bottomBar = {
-                NavigationBar {
-                    DispatchTab.entries.forEach { tab ->
-                        val icon = when (tab) {
-                            DispatchTab.DISPATCH -> Icons.Default.Speed
-                            DispatchTab.IFTA -> Icons.Default.LocalGasStation
-                            DispatchTab.LOADS -> Icons.Default.History
-                            DispatchTab.SETTINGS -> Icons.Default.Build
-                        }
-                        NavigationBarItem(
-                            selected = selectedTab == tab,
-                            onClick = { viewModel.selectTab(tab) },
-                            icon = { Icon(icon, contentDescription = tab.label) },
-                            label = { Text(tab.label) },
-                            modifier = Modifier.testTag("nav_${tab.route}"),
-                        )
-                    }
-                }
-            },
+            bottomBar = { DeadheadBottomBar(selectedTab = selectedTab, onSelectTab = viewModel::selectTab) },
         ) { innerPadding ->
             Box(modifier = Modifier.padding(innerPadding)) {
-                when (selectedTab) {
-                    DispatchTab.DISPATCH -> DispatchClipboardScreen(
-                        form = form,
-                        result = result,
-                        tier = tier,
-                        aiStatusMessage = aiStatus,
-                        isAiExtracting = isAiExtracting,
-                        onFormChange = viewModel::updateDispatchForm,
-                        onSaveLoadQuote = viewModel::saveCurrentLoadQuote,
-                        onExtractDocument = viewModel::extractDocumentWithAi,
-                        onRequireProForAi = { viewModel.selectTab(DispatchTab.SETTINGS) },
-                    )
-
-                    DispatchTab.IFTA -> IftaLedgerScreen(
-                        activeQuarter = preferences.activeQuarterId,
-                        summary = iftaSummary,
-                        fuelStops = fuelStops,
-                        tier = tier,
-                        showFuelDialog = showFuelDialog,
-                        lastExportFile = lastExportFile,
-                        exportStatusMessage = exportStatus,
-                        onSelectQuarter = viewModel::selectActiveQuarter,
-                        onOpenFuelDialog = viewModel::openFuelDialog,
-                        onDismissFuelDialog = viewModel::dismissFuelDialog,
-                        onLogFuelStop = viewModel::logFuelStop,
-                        onDeleteFuelStop = viewModel::deleteFuelStop,
-                        onExportCsv = viewModel::exportQuarterCsv,
-                        onExportAccountantPdf = viewModel::exportAccountantPdf,
-                        onRequirePro = { viewModel.selectTab(DispatchTab.SETTINGS) },
-                    )
-
-                    DispatchTab.LOADS -> LoadHistoryScreen(
-                        quotes = quotes,
-                        rolling7DayAllInRpm = rollingRpm,
-                        laneRankings = laneRankings,
-                        tier = tier,
-                        onLoadIntoCalculator = viewModel::loadQuoteIntoForm,
-                        onDeleteLoadQuote = viewModel::deleteLoadQuote,
-                        onRequirePro = { viewModel.selectTab(DispatchTab.SETTINGS) },
-                    )
-
-                    DispatchTab.SETTINGS -> TruckSettingsScreen(
-                        preferences = preferences,
-                        tier = tier,
-                        offers = offers,
-                        isProPreviewEnabled = isProPreview,
-                        billingStatusMessage = billingStatus,
-                        cloudAuthState = cloudAuthState,
-                        onSaveTruckProfile = viewModel::saveDefaultTruckProfile,
-                        onLaunchBillingPurchase = viewModel.entitlementRepository::launchPurchase,
-                        onRestorePurchases = viewModel.entitlementRepository::restorePurchases,
-                        onToggleProPreview = viewModel.entitlementRepository::setProPreviewEnabled,
-                        onGoogleSignIn = { viewModel.signInWithGoogle(context) },
-                        onCloudSyncNow = viewModel::syncCloudRecords,
-                        onSignOut = viewModel::signOutCloud,
-                        onThemeModeChange = viewModel::setThemeMode,
-                        onDynamicColorChange = viewModel::setDynamicColorEnabled,
-                    )
-                }
+                DeadheadTabContent(selectedTab = selectedTab, viewModel = viewModel)
             }
         }
+    }
+}
+
+@Composable
+private fun DeadheadBottomBar(
+    selectedTab: DispatchTab,
+    onSelectTab: (DispatchTab) -> Unit,
+) {
+    NavigationBar {
+        DispatchTab.entries.forEach { tab ->
+            val icon = when (tab) {
+                DispatchTab.DISPATCH -> Icons.Default.Speed
+                DispatchTab.IFTA -> Icons.Default.LocalGasStation
+                DispatchTab.LOADS -> Icons.Default.History
+                DispatchTab.SETTINGS -> Icons.Default.Build
+            }
+            NavigationBarItem(
+                selected = selectedTab == tab,
+                onClick = { onSelectTab(tab) },
+                icon = { Icon(icon, contentDescription = tab.label) },
+                label = { Text(tab.label) },
+                modifier = Modifier.testTag("nav_${tab.route}"),
+            )
+        }
+    }
+}
+
+@Composable
+private fun DeadheadTabContent(
+    selectedTab: DispatchTab,
+    viewModel: DeadheadViewModel,
+) {
+    val context = LocalContext.current
+    val preferences by viewModel.preferences.collectAsState()
+    val tier by viewModel.tier.collectAsState()
+    val form by viewModel.dispatchForm.collectAsState()
+    val result by viewModel.calculationResult.collectAsState()
+    val quotes by viewModel.loadQuotes.collectAsState()
+    val rollingRpm by viewModel.rolling7DayAllInRpm.collectAsState()
+    val laneRankings by viewModel.laneRankings.collectAsState()
+    val fuelStops by viewModel.activeQuarterFuelStops.collectAsState()
+    val iftaSummary by viewModel.iftaSummary.collectAsState()
+    val showFuelDialog by viewModel.showFuelDialog.collectAsState()
+    val aiStatus by viewModel.aiStatusMessage.collectAsState()
+    val isAiExtracting by viewModel.isAiExtracting.collectAsState()
+    val lastExportFile by viewModel.lastExportFile.collectAsState()
+    val exportStatus by viewModel.exportStatusMessage.collectAsState()
+    val offers by viewModel.billingOffers.collectAsState()
+    val isProPreview by viewModel.isProPreviewEnabled.collectAsState()
+    val billingStatus by viewModel.billingStatusMessage.collectAsState()
+    val cloudAuthState by viewModel.cloudAuthState.collectAsState()
+
+    when (selectedTab) {
+        DispatchTab.DISPATCH -> DispatchClipboardScreen(
+            form = form,
+            result = result,
+            tier = tier,
+            aiStatusMessage = aiStatus,
+            isAiExtracting = isAiExtracting,
+            onFormChange = viewModel::updateDispatchForm,
+            onSaveLoadQuote = viewModel::saveCurrentLoadQuote,
+            onExtractDocument = viewModel::extractDocumentWithAi,
+            onRequireProForAi = { viewModel.selectTab(DispatchTab.SETTINGS) },
+        )
+
+        DispatchTab.IFTA -> IftaLedgerScreen(
+            activeQuarter = preferences.activeQuarterId,
+            summary = iftaSummary,
+            fuelStops = fuelStops,
+            tier = tier,
+            showFuelDialog = showFuelDialog,
+            lastExportFile = lastExportFile,
+            exportStatusMessage = exportStatus,
+            onSelectQuarter = viewModel::selectActiveQuarter,
+            onOpenFuelDialog = { viewModel.setFuelDialogVisible(true) },
+            onDismissFuelDialog = { viewModel.setFuelDialogVisible(false) },
+            onLogFuelStop = viewModel::logFuelStop,
+            onDeleteFuelStop = viewModel::deleteFuelStop,
+            onExportCsv = { viewModel.exportQuarterReport(asPdf = false) },
+            onExportAccountantPdf = { viewModel.exportQuarterReport(asPdf = true) },
+            onRequirePro = { viewModel.selectTab(DispatchTab.SETTINGS) },
+        )
+
+        DispatchTab.LOADS -> LoadHistoryScreen(
+            quotes = quotes,
+            rolling7DayAllInRpm = rollingRpm,
+            laneRankings = laneRankings,
+            tier = tier,
+            onLoadIntoCalculator = viewModel::loadQuoteIntoForm,
+            onDeleteLoadQuote = viewModel::deleteLoadQuote,
+            onRequirePro = { viewModel.selectTab(DispatchTab.SETTINGS) },
+        )
+
+        DispatchTab.SETTINGS -> TruckSettingsScreen(
+            preferences = preferences,
+            tier = tier,
+            offers = offers,
+            isProPreviewEnabled = isProPreview,
+            billingStatusMessage = billingStatus,
+            cloudAuthState = cloudAuthState,
+            onSaveTruckProfile = viewModel::saveDefaultTruckProfile,
+            onLaunchBillingPurchase = viewModel.entitlementRepository::launchPurchase,
+            onRestorePurchases = viewModel.entitlementRepository::restorePurchases,
+            onToggleProPreview = viewModel.entitlementRepository::setProPreviewEnabled,
+            onGoogleSignIn = { viewModel.handleCloudAction("SIGN_IN", context) },
+            onCloudSyncNow = { viewModel.handleCloudAction("SYNC") },
+            onSignOut = { viewModel.handleCloudAction("SIGN_OUT") },
+            onThemeModeChange = { viewModel.updateThemePreferences(mode = it) },
+            onDynamicColorChange = { viewModel.updateThemePreferences(dynamicColor = it) },
+        )
     }
 }

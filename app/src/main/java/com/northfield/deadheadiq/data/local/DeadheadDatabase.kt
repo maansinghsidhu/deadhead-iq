@@ -74,26 +74,17 @@ interface DeadheadDao {
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun upsertLoadQuote(entity: LoadQuoteEntity)
 
-    @Insert(onConflict = OnConflictStrategy.REPLACE)
-    suspend fun upsertLoadQuotes(entities: List<LoadQuoteEntity>)
-
     @Query("DELETE FROM load_quotes WHERE id = :id")
     suspend fun deleteLoadQuote(id: String)
 
     @Query("SELECT * FROM ifta_fuel_stops ORDER BY loggedAtEpochMs DESC")
     fun observeAllFuelStops(): Flow<List<IftaFuelStopEntity>>
 
-    @Query("SELECT * FROM ifta_fuel_stops WHERE quarterId = :quarterId ORDER BY loggedAtEpochMs DESC")
-    fun observeFuelStopsForQuarter(quarterId: String): Flow<List<IftaFuelStopEntity>>
-
     @Query("SELECT * FROM ifta_fuel_stops ORDER BY loggedAtEpochMs DESC")
     suspend fun getAllFuelStops(): List<IftaFuelStopEntity>
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun upsertFuelStop(entity: IftaFuelStopEntity)
-
-    @Insert(onConflict = OnConflictStrategy.REPLACE)
-    suspend fun upsertFuelStops(entities: List<IftaFuelStopEntity>)
 
     @Query("DELETE FROM ifta_fuel_stops WHERE id = :id")
     suspend fun deleteFuelStop(id: String)
@@ -107,21 +98,15 @@ interface DeadheadDao {
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun upsertTruckProfile(entity: TruckProfileEntity)
 
-    @Insert(onConflict = OnConflictStrategy.REPLACE)
-    suspend fun upsertTruckProfiles(entities: List<TruckProfileEntity>)
-
-    @Query("DELETE FROM truck_profiles WHERE id = :id")
-    suspend fun deleteTruckProfile(id: String)
-
     @Transaction
     suspend fun replaceBackupData(
         quotes: List<LoadQuoteEntity>,
         fuelStops: List<IftaFuelStopEntity>,
         profiles: List<TruckProfileEntity>,
     ) {
-        if (quotes.isNotEmpty()) upsertLoadQuotes(quotes)
-        if (fuelStops.isNotEmpty()) upsertFuelStops(fuelStops)
-        if (profiles.isNotEmpty()) upsertTruckProfiles(profiles)
+        quotes.forEach { upsertLoadQuote(it) }
+        fuelStops.forEach { upsertFuelStop(it) }
+        profiles.forEach { upsertTruckProfile(it) }
     }
 }
 

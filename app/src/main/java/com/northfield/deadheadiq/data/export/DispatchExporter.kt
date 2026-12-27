@@ -95,11 +95,39 @@ class DispatchExporter(private val context: Context) {
     ): File = withContext(Dispatchers.IO) {
         val dir = File(context.cacheDir, "exports").apply { mkdirs() }
         val file = File(dir, "deadheadiq-ifta-pnl-${summary.quarterId}.pdf")
-        val document = PdfDocument()
-        val pageInfo = PdfDocument.PageInfo.Builder(595, 842, 1).create()
-        val page = document.startPage(pageInfo)
-        val canvas = page.canvas
+        val renderedWithAndroidPdf = runCatching {
+            renderAndroidPdfDocument(file, summary, quotes)
+        }.isSuccess
+        if (!renderedWithAndroidPdf) {
+            file.writeText(buildMinimalFallbackPdf(summary, quotes))
+        }
+        file
+    }
 
+    private fun renderAndroidPdfDocument(
+        file: File,
+        summary: IftaQuarterSummary,
+        quotes: List<LoadQuoteEntity>,
+    ) {
+        val document = PdfDocument()
+        try {
+            val pageInfo = PdfDocument.PageInfo.Builder(595, 842, 1).create()
+            val page = document.startPage(pageInfo)
+            drawAccountantPage(page.canvas, summary, quotes)
+            document.finishPage(page)
+            file.outputStream().use { out ->
+                document.writeTo(out)
+            }
+        } finally {
+            document.close()
+        }
+    }
+
+    private fun drawAccountantPage(
+        canvas: android.graphics.Canvas,
+        summary: IftaQuarterSummary,
+        quotes: List<LoadQuoteEntity>,
+    ) {
         val headerPaint = Paint().apply {
             color = Color.rgb(179, 71, 0)
             textSize = 18f
@@ -121,7 +149,7 @@ class DispatchExporter(private val context: Context) {
         canvas.drawText(
             String.format(
                 Locale.US,
-                "Quarter: %s | Total Miles: %.1f | Fuel Gal: %.2f | Fleet MPG: %.2f | Net IFTA Spread: $%.2f",
+                "Quarter: %s | Total Miles: %.1f | Fuel Gal: %.2f | Fleet MPG: %.2f | Net IFTA: $%.2f",
                 summary.quarterId,
                 summary.totalMiles,
                 summary.totalGallons,
@@ -140,7 +168,7 @@ class DispatchExporter(private val context: Context) {
             canvas.drawText(
                 String.format(
                     Locale.US,
-                    "%s (%s): %.0f mi | Burn %.1f gal | Bought %.1f gal | Rate $%.3f | Net Spread $%.2f",
+                    "%s (%s): %.0f mi | Burn %.1f gal | Bought %.1f gal | Tax $%.3f | Spread $%.2f",
                     row.stateCode,
                     row.stateName,
                     row.milesDriven,
@@ -162,23 +190,46 @@ class DispatchExporter(private val context: Context) {
         canvas.drawText("Load Profit & Loss Summary (${quotes.size} Recorded Loads)", 40f, y, titlePaint)
         y += 18f
         canvas.drawText(
-            String.format(
-                Locale.US,
-                "Gross Linehaul: $%.2f | Total Net Profit: $%.2f",
-                totalGross,
-                totalNet,
-            ),
+            String.format(Locale.US, "Gross Linehaul: $%.2f | Total Net Profit: $%.2f", totalGross, totalNet),
             40f,
             y,
             bodyPaint,
         )
+    }
 
-        document.finishPage(page)
-        file.outputStream().use { out ->
-            document.writeTo(out)
-        }
-        document.close()
-        file
+    private fun buildMinimalFallbackPdf(
+        summary: IftaQuarterSummary,
+        quotes: List<LoadQuoteEntity>,
+    ): String {
+        val totalGross = quotes.sumOf { it.grossLinehaul }
+        val totalNet = quotes.sumOf { it.netProfit }
+        val line = String.format(
+            Locale.US,
+            "DeadheadIQ IFTA %s | Miles %.0f | Gal %.1f | NetTax $%.2f | Loads %d | Gross $%.2f | Net $%.2f",
+            summary.quarterId,
+            summary.totalMiles,
+            summary.totalGallons,
+            summary.totalNetTaxSpreadDollars,
+            quotes.size,
+            totalGross,
+            totalNet,
+        ).replace("(", "[").replace(")", "]")
+        val streamContent = "BT /F1 11 Tf 40 780 Td ($line) Tj ET"
+        val pageObj =
+            "3 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] " +
+                "/Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >> endobj"
+        return """
+            %PDF-1.4
+            1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj
+            2 0 obj << /Type /Pages /Kids [3 0 R] /Count 1 >> endobj
+            $pageObj
+            4 0 obj << /Length ${streamContent.length} >> stream
+            $streamContent
+            endstream endobj
+            5 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >> endobj
+            trailer << /Root 1 0 R >>
+            %%EOF
+        """.trimIndent()
     }
 
     fun encodeBackupJson(

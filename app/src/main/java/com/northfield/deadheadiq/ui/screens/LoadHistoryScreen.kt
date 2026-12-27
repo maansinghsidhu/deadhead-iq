@@ -76,47 +76,7 @@ fun LoadHistoryScreen(
             .padding(horizontal = 14.dp, vertical = 12.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        item {
-            Surface(
-                color = MaterialTheme.colorScheme.surfaceContainerLow,
-                shape = RoundedCornerShape(18.dp),
-                tonalElevation = 2.dp,
-            ) {
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(14.dp),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    Column {
-                        Text(
-                            text = "Rolling 7-Day All-In RPM",
-                            style = MaterialTheme.typography.labelMedium,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
-                        Text(
-                            text = String.format(Locale.US, "$%.2f/mi", rolling7DayAllInRpm),
-                            style = MaterialTheme.typography.displayMedium,
-                            color = MaterialTheme.colorScheme.primary,
-                        )
-                    }
-                    Column(horizontalAlignment = Alignment.End) {
-                        Text(
-                            text = "${quotes.size} Saved Loads",
-                            style = MaterialTheme.typography.titleMedium,
-                            fontWeight = FontWeight.Bold,
-                        )
-                        Text(
-                            text = String.format(Locale.US, "Total Net: $%.0f", quotes.sumOf { it.netProfit }),
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.tertiary,
-                        )
-                    }
-                }
-            }
-        }
-
+        item { RollingRpmBanner(rolling7DayAllInRpm = rolling7DayAllInRpm, quotes = quotes) }
         item {
             OutlinedTextField(
                 value = searchQuery,
@@ -129,203 +89,233 @@ fun LoadHistoryScreen(
                     .testTag("load_history_search"),
             )
         }
-
-        // Pro Lane Profitability Ranking
         if (laneRankings.isNotEmpty()) {
-            item {
-                Card(
-                    colors = CardDefaults.cardColors(
-                        containerColor = MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.45f),
-                    ),
-                    shape = RoundedCornerShape(16.dp),
-                ) {
-                    Column(
-                        modifier = Modifier.padding(12.dp),
-                        verticalArrangement = Arrangement.spacedBy(6.dp),
-                    ) {
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.SpaceBetween,
-                            verticalAlignment = Alignment.CenterVertically,
-                        ) {
-                            Text(
-                                text = "Top Lane Profitability Ranking",
-                                style = MaterialTheme.typography.titleMedium,
-                                fontWeight = FontWeight.Bold,
-                            )
-                            if (tier == AppTier.FREE) {
-                                TextButton(onClick = onRequirePro) {
-                                    Text("Unlock Pro")
-                                }
-                            }
-                        }
-                        val visibleLanes = if (tier == AppTier.PRO) laneRankings.take(5) else laneRankings.take(1)
-                        visibleLanes.forEach { lane ->
-                            Row(
-                                modifier = Modifier.fillMaxWidth(),
-                                horizontalArrangement = Arrangement.SpaceBetween,
-                            ) {
-                                Text(
-                                    text = "${lane.laneKey} (${lane.loadCount}x)",
-                                    style = MaterialTheme.typography.bodyMedium,
-                                    modifier = Modifier.weight(1f),
-                                )
-                                Text(
-                                    text = String.format(
-                                        Locale.US,
-                                        "$%.2f/mi · $%.0f",
-                                        lane.avgAllInRpm,
-                                        lane.totalNetProfit,
-                                    ),
-                                    style = MaterialTheme.typography.labelLarge,
-                                    color = MaterialTheme.colorScheme.primary,
-                                )
-                            }
-                        }
-                    }
-                }
-            }
+            item { LaneRankingsCard(laneRankings = laneRankings, tier = tier, onRequirePro = onRequirePro) }
         }
-
         if (filtered.isEmpty()) {
-            item {
-                Card(
-                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
-                    modifier = Modifier.fillMaxWidth(),
-                ) {
-                    Column(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(24.dp),
-                        horizontalAlignment = Alignment.CenterHorizontally,
-                        verticalArrangement = Arrangement.spacedBy(8.dp),
-                    ) {
-                        Icon(
-                            imageVector = Icons.Default.LocalShipping,
-                            contentDescription = null,
-                            tint = MaterialTheme.colorScheme.primary,
-                        )
-                        Text(
-                            text = if (quotes.isEmpty()) "No saved load quotes yet." else "No matching loads found.",
-                            style = MaterialTheme.typography.titleMedium,
-                        )
-                        Text(
-                            text = "Calculate a load on the Dispatch tab and tap Save Load Quote.",
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
-                    }
-                }
-            }
+            item { EmptyLoadsCard(hasAnyQuotes = quotes.isNotEmpty()) }
         } else {
             items(filtered, key = { it.id }) { quote ->
-                Card(
-                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
-                    shape = RoundedCornerShape(16.dp),
-                ) {
-                    Column(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(12.dp),
-                        verticalArrangement = Arrangement.spacedBy(8.dp),
-                    ) {
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.SpaceBetween,
-                            verticalAlignment = Alignment.CenterVertically,
-                        ) {
-                            Column(modifier = Modifier.weight(1f)) {
-                                Text(
-                                    text = "${quote.origin.ifBlank { "Origin" }} -> ${quote.destination.ifBlank { "Dest" }}",
-                                    style = MaterialTheme.typography.titleMedium,
-                                    fontWeight = FontWeight.Bold,
-                                )
-                                Text(
-                                    text = String.format(
-                                        Locale.US,
-                                        "%.0f loaded + %.0f DH mi | Gross $%.0f",
-                                        quote.loadedMiles,
-                                        quote.deadheadMiles,
-                                        quote.grossLinehaul,
-                                    ),
-                                    style = MaterialTheme.typography.bodyMedium,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                )
-                            }
-                            Surface(
-                                color = MaterialTheme.colorScheme.primaryContainer,
-                                shape = RoundedCornerShape(10.dp),
-                            ) {
-                                Text(
-                                    text = quote.profitGrade,
-                                    style = MaterialTheme.typography.labelLarge,
-                                    color = MaterialTheme.colorScheme.onPrimaryContainer,
-                                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
-                                )
-                            }
-                        }
-
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.SpaceBetween,
-                            verticalAlignment = Alignment.CenterVertically,
-                        ) {
-                            Text(
-                                text = String.format(
-                                    Locale.US,
-                                    "All-In $%.2f/mi · Net $%.0f",
-                                    quote.effectiveAllInRpm,
-                                    quote.netProfit,
-                                ),
-                                style = MaterialTheme.typography.titleMedium,
-                                color = MaterialTheme.colorScheme.tertiary,
-                            )
-                            Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                                OutlinedButton(
-                                    onClick = { onLoadIntoCalculator(quote) },
-                                    modifier = Modifier.sizeIn(minHeight = 48.dp),
-                                ) {
-                                    Text("Re-Quote")
-                                }
-                                IconButton(
-                                    onClick = { pendingDelete = quote },
-                                    modifier = Modifier.sizeIn(minWidth = 48.dp, minHeight = 48.dp),
-                                ) {
-                                    Icon(
-                                        imageVector = Icons.Default.DeleteOutline,
-                                        contentDescription = "Delete load quote",
-                                    )
-                                }
-                            }
-                        }
-                    }
-                }
+                SavedLoadCard(
+                    quote = quote,
+                    onReQuote = { onLoadIntoCalculator(quote) },
+                    onRequestDelete = { pendingDelete = quote },
+                )
             }
         }
-
         item { Spacer(modifier = Modifier.height(16.dp)) }
     }
 
     pendingDelete?.let { quote ->
-        AlertDialog(
-            onDismissRequest = { pendingDelete = null },
-            title = { Text("Delete Load Quote?") },
-            text = { Text("Remove ${quote.origin} -> ${quote.destination} from your local history?") },
-            confirmButton = {
-                Button(
-                    onClick = {
-                        onDeleteLoadQuote(quote.id)
-                        pendingDelete = null
-                    },
-                ) {
-                    Text("Delete")
-                }
-            },
-            dismissButton = {
-                TextButton(onClick = { pendingDelete = null }) {
-                    Text("Keep")
-                }
+        DeleteLoadConfirmDialog(
+            quote = quote,
+            onDismiss = { pendingDelete = null },
+            onConfirmDelete = {
+                onDeleteLoadQuote(quote.id)
+                pendingDelete = null
             },
         )
     }
+}
+
+@Composable
+private fun RollingRpmBanner(
+    rolling7DayAllInRpm: Double,
+    quotes: List<LoadQuoteEntity>,
+) {
+    Surface(
+        color = MaterialTheme.colorScheme.surfaceContainerLow,
+        shape = RoundedCornerShape(18.dp),
+        tonalElevation = 2.dp,
+    ) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(14.dp),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Column {
+                Text(
+                    text = "Rolling 7-Day All-In RPM",
+                    style = MaterialTheme.typography.labelMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                Text(
+                    text = String.format(Locale.US, "$%.2f/mi", rolling7DayAllInRpm),
+                    style = MaterialTheme.typography.displayMedium,
+                    color = MaterialTheme.colorScheme.primary,
+                )
+            }
+            Column(horizontalAlignment = Alignment.End) {
+                Text(
+                    text = "${quotes.size} Saved Loads",
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.Bold,
+                )
+                Text(
+                    text = String.format(Locale.US, "Total Net: $%.0f", quotes.sumOf { it.netProfit }),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.tertiary,
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun LaneRankingsCard(
+    laneRankings: List<LaneProfitSummary>,
+    tier: AppTier,
+    onRequirePro: () -> Unit,
+) {
+    Card(
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.45f)),
+        shape = RoundedCornerShape(16.dp),
+    ) {
+        Column(modifier = Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text(
+                    text = "Top Lane Profitability Ranking",
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.Bold,
+                )
+                if (tier == AppTier.FREE) {
+                    TextButton(onClick = onRequirePro) { Text("Unlock Pro") }
+                }
+            }
+            val visibleLanes = if (tier == AppTier.PRO) laneRankings.take(5) else laneRankings.take(1)
+            visibleLanes.forEach { lane ->
+                Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                    Text(
+                        text = "${lane.laneKey} (${lane.loadCount}x)",
+                        style = MaterialTheme.typography.bodyMedium,
+                        modifier = Modifier.weight(1f),
+                    )
+                    Text(
+                        text = String.format(Locale.US, "$%.2f/mi · $%.0f", lane.avgAllInRpm, lane.totalNetProfit),
+                        style = MaterialTheme.typography.labelLarge,
+                        color = MaterialTheme.colorScheme.primary,
+                    )
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun EmptyLoadsCard(hasAnyQuotes: Boolean) {
+    Card(
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
+        modifier = Modifier.fillMaxWidth(),
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(24.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            Icon(Icons.Default.LocalShipping, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
+            Text(
+                text = if (!hasAnyQuotes) "No saved load quotes yet." else "No matching loads found.",
+                style = MaterialTheme.typography.titleMedium,
+            )
+            Text(
+                text = "Calculate a load on the Dispatch tab and tap Save Load Quote.",
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+    }
+}
+
+@Composable
+private fun SavedLoadCard(
+    quote: LoadQuoteEntity,
+    onReQuote: () -> Unit,
+    onRequestDelete: () -> Unit,
+) {
+    Card(
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
+        shape = RoundedCornerShape(16.dp),
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(12.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(
+                        text = "${quote.origin.ifBlank { "Origin" }} -> ${quote.destination.ifBlank { "Dest" }}",
+                        style = MaterialTheme.typography.titleMedium,
+                        fontWeight = FontWeight.Bold,
+                    )
+                    Text(
+                        text = String.format(
+                            Locale.US,
+                            "%.0f loaded + %.0f DH mi | Gross $%.0f",
+                            quote.loadedMiles,
+                            quote.deadheadMiles,
+                            quote.grossLinehaul,
+                        ),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+                Surface(color = MaterialTheme.colorScheme.primaryContainer, shape = RoundedCornerShape(10.dp)) {
+                    Text(
+                        text = quote.profitGrade,
+                        style = MaterialTheme.typography.labelLarge,
+                        color = MaterialTheme.colorScheme.onPrimaryContainer,
+                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
+                    )
+                }
+            }
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text(
+                    text = String.format(Locale.US, "All-In $%.2f/mi · Net $%.0f", quote.effectiveAllInRpm, quote.netProfit),
+                    style = MaterialTheme.typography.titleMedium,
+                    color = MaterialTheme.colorScheme.tertiary,
+                )
+                Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                    OutlinedButton(onClick = onReQuote, modifier = Modifier.sizeIn(minHeight = 48.dp)) {
+                        Text("Re-Quote")
+                    }
+                    IconButton(onClick = onRequestDelete, modifier = Modifier.sizeIn(minWidth = 48.dp, minHeight = 48.dp)) {
+                        Icon(Icons.Default.DeleteOutline, contentDescription = "Delete load quote")
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun DeleteLoadConfirmDialog(
+    quote: LoadQuoteEntity,
+    onDismiss: () -> Unit,
+    onConfirmDelete: () -> Unit,
+) {
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text("Delete Load Quote?") },
+        text = { Text("Remove ${quote.origin} -> ${quote.destination} from your local history?") },
+        confirmButton = { Button(onClick = onConfirmDelete) { Text("Delete") } },
+        dismissButton = { TextButton(onClick = onDismiss) { Text("Keep") } },
+    )
 }

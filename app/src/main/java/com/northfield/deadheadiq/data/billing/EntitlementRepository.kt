@@ -20,9 +20,6 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.flow.combine
-import kotlinx.coroutines.flow.stateIn
-import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.launch
 
 enum class AppTier {
@@ -105,12 +102,8 @@ class PlayBillingEntitlementRepository(
     private val _isProPreviewEnabled = MutableStateFlow(false)
     override val isProPreviewEnabled: StateFlow<Boolean> = _isProPreviewEnabled.asStateFlow()
 
-    override val tier: StateFlow<AppTier> = combine(
-        hasLivePurchaseFlow,
-        _isProPreviewEnabled,
-    ) { live, preview ->
-        if (live || preview) AppTier.PRO else AppTier.FREE
-    }.stateIn(scope, SharingStarted.Eagerly, AppTier.FREE)
+    private val _tier = MutableStateFlow(AppTier.FREE)
+    override val tier: StateFlow<AppTier> = _tier.asStateFlow()
 
     private val _offers = MutableStateFlow(BillingCatalog.defaultOffers)
     override val offers: StateFlow<List<BillingProductOffer>> = _offers.asStateFlow()
@@ -141,6 +134,7 @@ class PlayBillingEntitlementRepository(
         scope.launch {
             val snapshot = preferencesRepository.getSnapshot()
             _isProPreviewEnabled.value = snapshot.proPreviewEnabled
+            recomputeTier()
         }
         connectBillingClient()
     }
@@ -219,6 +213,7 @@ class PlayBillingEntitlementRepository(
 
     override fun setProPreviewEnabled(enabled: Boolean) {
         _isProPreviewEnabled.value = enabled
+        recomputeTier()
         scope.launch {
             preferencesRepository.setProPreviewEnabled(enabled)
         }
@@ -226,6 +221,14 @@ class PlayBillingEntitlementRepository(
             "Pro Preview active (all Pro tools unlocked locally)."
         } else {
             "Switched back to Free tier."
+        }
+    }
+
+    private fun recomputeTier() {
+        _tier.value = if (hasLivePurchaseFlow.value || _isProPreviewEnabled.value) {
+            AppTier.PRO
+        } else {
+            AppTier.FREE
         }
     }
 
@@ -341,6 +344,7 @@ class PlayBillingEntitlementRepository(
 
         _hasPendingPurchase.value = pending
         hasLivePurchaseFlow.value = activePurchased.isNotEmpty()
+        recomputeTier()
 
         activePurchased.filter { !it.isAcknowledged }.forEach { purchase ->
             val ackParams = AcknowledgePurchaseParams.newBuilder()
