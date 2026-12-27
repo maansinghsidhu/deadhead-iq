@@ -138,6 +138,8 @@ spotless {
                 "ktlint_standard_multiline-expression-wrapping" to "disabled",
                 "ktlint_standard_parameter-list-wrapping" to "disabled",
                 "ktlint_standard_wrapping" to "disabled",
+                "ktlint_standard_trailing-comma-on-call-site" to "disabled",
+                "ktlint_standard_trailing-comma-on-declaration-site" to "disabled",
                 "max_line_length" to "130",
             ),
         )
