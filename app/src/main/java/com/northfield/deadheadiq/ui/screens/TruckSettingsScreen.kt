@@ -29,7 +29,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -221,11 +221,11 @@ private fun TruckCostProfileCard(
     defaultProfile: TruckCostProfile,
     onSaveTruckProfile: (TruckCostProfile) -> Unit,
 ) {
-    var mpgText by remember(defaultProfile) { mutableStateOf(defaultProfile.mpg.toString()) }
-    var dieselText by remember(defaultProfile) { mutableStateOf(defaultProfile.avgDieselPrice.toString()) }
-    var overheadText by remember(defaultProfile) { mutableStateOf(defaultProfile.fixedDailyOverhead.toString()) }
-    var factoringText by remember(defaultProfile) { mutableStateOf(defaultProfile.factoringPct.toString()) }
-    var targetRpmText by remember(defaultProfile) { mutableStateOf(defaultProfile.targetNetRpm.toString()) }
+    var mpgText by rememberSaveable(defaultProfile) { mutableStateOf(defaultProfile.mpg.toString()) }
+    var dieselText by rememberSaveable(defaultProfile) { mutableStateOf(defaultProfile.avgDieselPrice.toString()) }
+    var overheadText by rememberSaveable(defaultProfile) { mutableStateOf(defaultProfile.fixedDailyOverhead.toString()) }
+    var factoringText by rememberSaveable(defaultProfile) { mutableStateOf(defaultProfile.factoringPct.toString()) }
+    var targetRpmText by rememberSaveable(defaultProfile) { mutableStateOf(defaultProfile.targetNetRpm.toString()) }
 
     Card(
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
@@ -254,10 +254,10 @@ private fun TruckCostProfileCard(
                 DecimalField(dieselText, { dieselText = it }, "Diesel $/gal", Modifier.weight(1f))
             }
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                DecimalField(overheadText, { overheadText = it }, "Daily ($)", Modifier.weight(1f))
+                DecimalField(overheadText, { overheadText = it }, "Daily Fixed ($)", Modifier.weight(1f))
                 DecimalField(factoringText, { factoringText = it }, "Factor %", Modifier.weight(1f))
-                DecimalField(targetRpmText, { targetRpmText = it }, "Target $/mi", Modifier.weight(1f))
             }
+            DecimalField(targetRpmText, { targetRpmText = it }, "Target Net $/mi", Modifier.fillMaxWidth())
             Button(
                 onClick = {
                     onSaveTruckProfile(
@@ -366,8 +366,8 @@ private fun DecimalField(
 ) {
     OutlinedTextField(
         value = value,
-        onValueChange = { onValueChange(it.filter { c -> c.isDigit() || c == '.' }) },
-        label = { Text(label) },
+        onValueChange = { onValueChange(sanitizeDecimalInput(it)) },
+        label = { Text(label, maxLines = 2) },
         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
         singleLine = true,
         modifier = modifier,

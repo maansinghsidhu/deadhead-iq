@@ -301,12 +301,12 @@ private fun CostBreakdownStrip(result: LoadCalculationResult) {
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(12.dp),
-            horizontalArrangement = Arrangement.SpaceBetween,
+            horizontalArrangement = Arrangement.spacedBy(6.dp),
         ) {
-            CostCell("Fuel", result.fuelCost)
-            CostCell("Overhead", result.overheadCost)
-            CostCell("Factoring", result.factoringFee)
-            CostCell("Loaded RPM", result.loadedOnlyRpm, isRate = true)
+            CostCell("Fuel", result.fuelCost, modifier = Modifier.weight(1f))
+            CostCell("Overhead", result.overheadCost, modifier = Modifier.weight(1f))
+            CostCell("Factoring", result.factoringFee, modifier = Modifier.weight(1f))
+            CostCell("Loaded RPM", result.loadedOnlyRpm, modifier = Modifier.weight(1f), isRate = true)
         }
     }
 }
@@ -437,8 +437,8 @@ private fun ClipboardNumericField(
 ) {
     OutlinedTextField(
         value = value,
-        onValueChange = { raw -> onValueChange(raw.filter { it.isDigit() || it == '.' }) },
-        label = { Text(label, maxLines = 1) },
+        onValueChange = { raw -> onValueChange(sanitizeDecimalInput(raw)) },
+        label = { Text(label, maxLines = 2) },
         singleLine = true,
         textStyle = MaterialTheme.typography.titleMedium,
         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
@@ -450,9 +450,10 @@ private fun ClipboardNumericField(
 private fun CostCell(
     label: String,
     amount: Double,
+    modifier: Modifier = Modifier,
     isRate: Boolean = false,
 ) {
-    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+    Column(modifier = modifier, horizontalAlignment = Alignment.CenterHorizontally) {
         Text(
             text = label,
             style = MaterialTheme.typography.labelMedium,

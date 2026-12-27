@@ -75,10 +75,12 @@ private fun DeadheadWidgetContent(
     gradeBadge: String,
 ) {
     val openCalcIntent = Intent(context, MainActivity::class.java).apply {
+        action = "com.northfield.deadheadiq.ACTION_OPEN_CALC"
         putExtra(MainActivity.EXTRA_DESTINATION, "dispatch")
         flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
     }
     val logFuelIntent = Intent(context, MainActivity::class.java).apply {
+        action = "com.northfield.deadheadiq.ACTION_LOG_FUEL"
         putExtra(MainActivity.EXTRA_DESTINATION, "ifta")
         putExtra(MainActivity.EXTRA_OPEN_FUEL_DIALOG, true)
         flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
@@ -127,7 +129,7 @@ private fun DeadheadWidgetContent(
             modifier = GlanceModifier
                 .fillMaxWidth()
                 .background(ColorProvider(Color(0xFFB34700)))
-                .padding(horizontal = 10.dp, vertical = 6.dp)
+                .padding(horizontal = 12.dp, vertical = 14.dp)
                 .clickable(actionStartActivity(logFuelIntent)),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {

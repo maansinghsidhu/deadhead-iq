@@ -1,0 +1,42 @@
+appId: com.northfield.deadheadiq
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible:
+      id: "nav_ifta"
+    timeout: 15000
+- tapOn:
+    id: "nav_ifta"
+- extendedWaitUntil:
+    visible:
+      id: "add_fuel_stop_button"
+    timeout: 10000
+- tapOn:
+    id: "add_fuel_stop_button"
+- extendedWaitUntil:
+    visible:
+      id: "state_chip_PA"
+    timeout: 10000
+- tapOn:
+    id: "state_chip_PA"
+- tapOn:
+    id: "fuel_miles_input"
+- eraseText: 8
+- inputText: "420"
+- hideKeyboard
+- tapOn:
+    id: "fuel_gallons_input"
+- eraseText: 8
+- inputText: "70"
+- hideKeyboard
+- tapOn:
+    id: "fuel_station_input"
+- inputText: "Loves 214"
+- hideKeyboard
+- tapOn:
+    id: "save_fuel_stop_button"
+- extendedWaitUntil:
+    visible: ".*Loves 214.*"
+    timeout: 10000
+- takeScreenshot: "02-log-ifta-state-fuel-stop"
