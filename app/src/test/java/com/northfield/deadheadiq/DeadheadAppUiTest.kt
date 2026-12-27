@@ -1,6 +1,7 @@
 package com.northfield.deadheadiq
 
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onAllNodesWithText
@@ -8,6 +9,8 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performScrollToIndex
+import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performTextReplacement
 import org.junit.Rule
 import org.junit.Test
@@ -50,10 +53,13 @@ class DeadheadAppUiTest {
         composeRule.onNodeWithTag("save_fuel_stop_button").performClick()
 
         composeRule.waitUntil(timeoutMillis = 5_000) {
-            composeRule.onAllNodesWithText("TX · Texas").fetchSemanticsNodes().isNotEmpty()
+            composeRule.onAllNodesWithText("420 mi").fetchSemanticsNodes().isNotEmpty()
         }
+        composeRule.onNodeWithTag("ifta_lazy_list").performScrollToNode(hasText("TX · Texas"))
         composeRule.onNodeWithText("TX · Texas").assertIsDisplayed()
-        composeRule.onNodeWithTag("export_ifta_csv_button").performClick()
+
+        composeRule.onNodeWithTag("ifta_lazy_list").performScrollToIndex(1)
+        composeRule.onNodeWithTag("export_ifta_csv_button").performScrollTo().performClick()
         composeRule.waitUntil(timeoutMillis = 5_000) {
             composeRule.onAllNodesWithTag("export_status_banner").fetchSemanticsNodes().isNotEmpty()
         }
@@ -63,10 +69,10 @@ class DeadheadAppUiTest {
     @Test
     fun `settings tab toggles pro preview and unlocks pro pdf export`() {
         composeRule.onNodeWithTag("nav_settings").performClick()
-        composeRule.onNodeWithTag("pro_preview_switch").performClick()
+        composeRule.onNodeWithTag("pro_preview_switch").performScrollTo().performClick()
 
         composeRule.onNodeWithTag("nav_ifta").performClick()
-        composeRule.onNodeWithTag("export_ifta_pdf_button").performClick()
+        composeRule.onNodeWithTag("export_ifta_pdf_button").performScrollTo().performClick()
         composeRule.waitUntil(timeoutMillis = 5_000) {
             composeRule.onAllNodesWithTag("export_status_banner").fetchSemanticsNodes().isNotEmpty()
         }

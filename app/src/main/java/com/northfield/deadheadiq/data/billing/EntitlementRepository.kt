@@ -102,6 +102,9 @@ class PlayBillingEntitlementRepository(
     private val _isProPreviewEnabled = MutableStateFlow(false)
     override val isProPreviewEnabled: StateFlow<Boolean> = _isProPreviewEnabled.asStateFlow()
 
+    @Volatile
+    private var previewManuallyChanged = false
+
     private val _tier = MutableStateFlow(AppTier.FREE)
     override val tier: StateFlow<AppTier> = _tier.asStateFlow()
 
@@ -133,8 +136,10 @@ class PlayBillingEntitlementRepository(
     override fun start() {
         scope.launch {
             val snapshot = preferencesRepository.getSnapshot()
-            _isProPreviewEnabled.value = snapshot.proPreviewEnabled
-            recomputeTier()
+            if (!previewManuallyChanged) {
+                _isProPreviewEnabled.value = snapshot.proPreviewEnabled
+                recomputeTier()
+            }
         }
         connectBillingClient()
     }
@@ -212,6 +217,7 @@ class PlayBillingEntitlementRepository(
     }
 
     override fun setProPreviewEnabled(enabled: Boolean) {
+        previewManuallyChanged = true
         _isProPreviewEnabled.value = enabled
         recomputeTier()
         scope.launch {

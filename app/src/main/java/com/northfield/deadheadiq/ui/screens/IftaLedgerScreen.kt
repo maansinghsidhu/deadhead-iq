@@ -81,7 +81,8 @@ fun IftaLedgerScreen(
     LazyColumn(
         modifier = modifier
             .fillMaxSize()
-            .padding(horizontal = 14.dp, vertical = 12.dp),
+            .padding(horizontal = 14.dp, vertical = 12.dp)
+            .testTag("ifta_lazy_list"),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         item {
