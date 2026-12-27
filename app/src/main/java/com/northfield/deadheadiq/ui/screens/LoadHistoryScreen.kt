@@ -38,10 +38,12 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.northfield.deadheadiq.R
 import com.northfield.deadheadiq.data.billing.AppTier
 import com.northfield.deadheadiq.data.local.LoadQuoteEntity
 import com.northfield.deadheadiq.domain.LaneProfitSummary
@@ -89,7 +91,7 @@ fun LoadHistoryScreen(
                 value = searchQuery,
                 onValueChange = { searchQuery = it },
                 leadingIcon = { Icon(Icons.Default.Search, contentDescription = null) },
-                label = { Text("Search city, state, or broker") },
+                label = { Text(stringResource(R.string.loads_search_label)) },
                 singleLine = true,
                 modifier = Modifier
                     .fillMaxWidth()
@@ -144,7 +146,7 @@ private fun RollingRpmBanner(
         ) {
             Column(modifier = Modifier.weight(1f)) {
                 Text(
-                    text = "Rolling 7-Day All-In RPM",
+                    text = stringResource(R.string.loads_rolling_rpm_title),
                     style = MaterialTheme.typography.labelMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -156,12 +158,12 @@ private fun RollingRpmBanner(
             }
             Column(horizontalAlignment = Alignment.End) {
                 Text(
-                    text = "${quotes.size} Saved Loads",
+                    text = stringResource(R.string.loads_saved_count_format, quotes.size),
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.Bold,
                 )
                 Text(
-                    text = String.format(Locale.US, "Total Net: $%.0f", quotes.sumOf { it.netProfit }),
+                    text = stringResource(R.string.loads_total_net_format, quotes.sumOf { it.netProfit }),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.tertiary,
                 )
@@ -187,12 +189,12 @@ private fun LaneRankingsCard(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Text(
-                    text = "Top Lane Profitability Ranking",
+                    text = stringResource(R.string.loads_lane_rankings_title),
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.Bold,
                 )
                 if (tier == AppTier.FREE) {
-                    TextButton(onClick = onRequirePro) { Text("Unlock Pro") }
+                    TextButton(onClick = onRequirePro) { Text(stringResource(R.string.loads_unlock_pro)) }
                 }
             }
             val visibleLanes = if (tier == AppTier.PRO) laneRankings.take(5) else laneRankings.take(1)
@@ -229,11 +231,15 @@ private fun EmptyLoadsCard(hasAnyQuotes: Boolean) {
         ) {
             Icon(Icons.Default.LocalShipping, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
             Text(
-                text = if (!hasAnyQuotes) "No saved load quotes yet." else "No matching loads found.",
+                text = if (!hasAnyQuotes) {
+                    stringResource(R.string.loads_empty_none)
+                } else {
+                    stringResource(R.string.loads_empty_filtered)
+                },
                 style = MaterialTheme.typography.titleMedium,
             )
             Text(
-                text = "Calculate a load on the Dispatch tab and tap Save Load Quote.",
+                text = stringResource(R.string.loads_empty_hint),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -302,10 +308,10 @@ private fun SavedLoadCard(
                 )
                 Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                     OutlinedButton(onClick = onReQuote, modifier = Modifier.sizeIn(minHeight = 48.dp)) {
-                        Text("Re-Quote")
+                        Text(stringResource(R.string.loads_re_quote))
                     }
                     IconButton(onClick = onRequestDelete, modifier = Modifier.sizeIn(minWidth = 48.dp, minHeight = 48.dp)) {
-                        Icon(Icons.Default.DeleteOutline, contentDescription = "Delete load quote")
+                        Icon(Icons.Default.DeleteOutline, contentDescription = stringResource(R.string.cd_delete_load_quote))
                     }
                 }
             }
@@ -323,9 +329,9 @@ private fun DeleteLoadConfirmDialog(
     AlertDialog(
         onDismissRequest = onDismiss,
         modifier = Modifier.semantics { testTagsAsResourceId = true },
-        title = { Text("Delete Load Quote?") },
-        text = { Text("Remove ${quote.origin} -> ${quote.destination} from your local history?") },
-        confirmButton = { Button(onClick = onConfirmDelete) { Text("Delete") } },
-        dismissButton = { TextButton(onClick = onDismiss) { Text("Keep") } },
+        title = { Text(stringResource(R.string.dialog_delete_load_title)) },
+        text = { Text(stringResource(R.string.dialog_delete_load_body, quote.origin, quote.destination)) },
+        confirmButton = { Button(onClick = onConfirmDelete) { Text(stringResource(R.string.dialog_delete_confirm)) } },
+        dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.dialog_delete_keep)) } },
     )
 }

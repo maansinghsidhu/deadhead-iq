@@ -1,16 +1,115 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">DeadheadIQ</string>
-    <string name="widget_name">DeadheadIQ RPM ゲージ</string>
+    <string name="widget_name">DeadheadIQ 運行収益タコメーター</string>
     <string name="shortcut_new_load_short">新規積荷</string>
-    <string name="shortcut_new_load_long">積荷 RPM 計算機</string>
+    <string name="shortcut_new_load_long">新規積荷 RPM 計算</string>
     <string name="shortcut_log_fuel_short">燃料記録</string>
-    <string name="shortcut_log_fuel_long">IFTA 燃料スタンド記録</string>
-    <string name="nav_dispatch">ディスパッチ</string>
-    <string name="nav_ifta">IFTA</string>
-    <string name="nav_loads">積荷一覧</string>
+    <string name="shortcut_log_fuel_long">IFTA 燃料給油記録</string>
+    <string name="nav_dispatch">配車</string>
+    <string name="nav_ifta">IFTA税</string>
+    <string name="nav_loads">積荷履歴</string>
     <string name="nav_settings">トラック &amp; Pro</string>
-    <string name="save_load_cta">積荷見積もりを保存</string>
-    <string name="log_fuel_cta">燃料給油を記録</string>
-    <string name="export_csv_cta">CSV エクスポート</string>
+    <string name="save_load_cta">積荷見積を保存</string>
+    <string name="log_fuel_cta">給油を記録</string>
+    <string name="export_csv_cta">CSV出力</string>
+
+    <string name="rpm_all_in_header">オールイン RPM</string>
+    <string name="rpm_grade_badge_format">評価 %1$s · %2$s</string>
+    <string name="rpm_net_profit_format">純益 $%1$.0f</string>
+    <string name="rpm_break_even_format">損益分岐 $%1$.2f/mi</string>
+    <string name="rpm_ask_broker_format">仲介業者への要求: $%1$.0f</string>
+    <string name="rpm_target_needle_format">目標純益針: $%1$.2f/mi</string>
+
+    <string name="label_loaded_miles">実車マイル</string>
+    <string name="label_deadhead_miles">回送マイル</string>
+    <string name="label_gross_pay">総運賃 ($)</string>
+    <string name="label_lumper_tolls">荷役・通行料 ($)</string>
+    <string name="title_deadhead_sensitivity">回送感度分析</string>
+    <string name="label_origin">出発地</string>
+    <string name="label_destination">目的地</string>
+    <string name="label_truck_mpg">トラック燃費 (MPG)</string>
+    <string name="label_diesel_price">軽油単価 $/gal</string>
+    <string name="label_factor_pct" formatted="false">ファクタリング %</string>
+    <string name="label_daily_fixed">一日固定費 ($)</string>
+    <string name="label_trip_days">運行日数</string>
+    <string name="cost_fuel">燃料費</string>
+    <string name="cost_overhead">諸経費</string>
+    <string name="cost_factoring">ファクタリング</string>
+    <string name="cost_loaded_rpm">実車 RPM</string>
+    <string name="ai_scanner_title_pro">Gemini 2.5 Flash 運送契約書 &amp; レシートスキャナー</string>
+    <string name="ai_scanner_title_free">運送契約書 &amp; レシート AIスキャナー (Pro)</string>
+    <string name="ai_scanning">スキャン中…</string>
+    <string name="ai_scan_pdf">PDFスキャン</string>
+    <string name="ai_scan_photo">写真スキャン</string>
+    <string name="share_summary_chooser">積荷サマリーを共有</string>
+    <string name="cd_share_summary">サマリーを共有</string>
+    <string name="action_share">共有</string>
+
+    <string name="ifta_header_title">四半期 IFTA 燃料 &amp; 走行マイル台帳</string>
+    <string name="ifta_quarter_pro_format">%1$s (Pro)</string>
+    <string name="ifta_stat_total_miles">総走行マイル</string>
+    <string name="ifta_stat_fuel_purchased">購入燃料</string>
+    <string name="ifta_stat_net_spread">IFTA純差額</string>
+    <string name="ifta_export_pdf_pro">税理士用 PDF &amp; 損益バンドル出力</string>
+    <string name="ifta_export_pdf_free">税理士用 IFTA &amp; 損益 PDFバンドル (Pro)</string>
+    <string name="ifta_share_report_chooser">IFTAレポートを共有</string>
+    <string name="ifta_empty_title">%1$s の州別マイルまたは給油記録がありません。</string>
+    <string name="ifta_empty_subtitle">「給油を記録」をタップして州別オドメーターマイルとガロン数を入力してください。</string>
+    <string name="ifta_state_spread_header">州別税金差額</string>
+    <string name="ifta_recent_entries_header">最近の給油 &amp; 州別記録 (%1$d)</string>
+    <string name="ifta_status_owed">納税額</string>
+    <string name="ifta_status_credit">還付額</string>
+    <string name="ifta_default_station">ディーゼルスタンド</string>
+    <string name="cd_delete_fuel_stop">給油記録を削除</string>
+    <string name="dialog_log_fuel_title">IFTA 燃料 &amp; 州別マイルの記録</string>
+    <string name="dialog_log_fuel_state_label">州 (%1$s: $%2$.3f/gal)</string>
+    <string name="dialog_log_fuel_miles">州別マイル</string>
+    <string name="dialog_log_fuel_gallons">ガロン数</string>
+    <string name="dialog_log_fuel_price">$/ガロン単価</string>
+    <string name="dialog_log_fuel_station">トラックストップ</string>
+    <string name="dialog_log_fuel_validation_error">正の州別マイルまたは給油ガロン数を入力してください。</string>
+    <string name="dialog_save_stop">ストップを保存</string>
+    <string name="dialog_cancel">キャンセル</string>
+
+    <string name="loads_rolling_rpm_title">直近7日間 オールイン RPM</string>
+    <string name="loads_saved_count_format">保存済み積荷 %1$d件</string>
+    <string name="loads_total_net_format">総純益: $%1$.0f</string>
+    <string name="loads_search_label">都市、州、または仲介業者で検索</string>
+    <string name="loads_lane_rankings_title">最高収益レーンランキング</string>
+    <string name="loads_unlock_pro">Pro版をアンロック</string>
+    <string name="loads_empty_none">保存された積荷見積はありません。</string>
+    <string name="loads_empty_filtered">一致する積荷が見つかりません。</string>
+    <string name="loads_empty_hint">配車タブで積荷を計算し、「積荷見積を保存」をタップしてください。</string>
+    <string name="loads_re_quote">再見積</string>
+    <string name="cd_delete_load_quote">積荷見積を削除</string>
+    <string name="dialog_delete_load_title">積荷見積を削除しますか？</string>
+    <string name="dialog_delete_load_body">履歴から %1$s -> %2$s を削除しますか？</string>
+    <string name="dialog_delete_confirm">削除</string>
+    <string name="dialog_delete_keep">維持</string>
+
+    <string name="pro_active_title">DeadheadIQ Pro 有効</string>
+    <string name="pro_upgrade_title">DeadheadIQ Pro にアップグレード</string>
+    <string name="pro_upgrade_subtitle">Gemini 2.5 Flash 契約書 &amp; 燃料OCR、税理士用IFTA PDF+CSVバンドル、複数年レーン分析、Firestoreマルチデバイス同期。</string>
+    <string name="settings_restore_purchases">購入を復元</string>
+    <string name="settings_pro_preview">Pro プレビュー</string>
+    <string name="settings_best_value_format">%1$s ★ 最もお得</string>
+    <string name="settings_manage">管理</string>
+    <string name="settings_choose">選択</string>
+    <string name="settings_truck_profile_title">トラックコストプロファイル &amp; プリセット</string>
+    <string name="settings_default_mpg">デフォルト燃費</string>
+    <string name="settings_target_net_rpm">目標純益 $/mi</string>
+    <string name="settings_apply_rig_defaults">リグ初期値を適用 &amp; 保存</string>
+    <string name="settings_cloud_sync_title">オプションのマルチデバイス クラウド同期</string>
+    <string name="settings_signed_in_as">%1$s としてサインイン中</string>
+    <string name="settings_cloud_offline_desc" formatted="false">100%オフラインファースト。Googleで任意にサインインして積荷とIFTA記録を同期。</string>
+    <string name="settings_google_sign_in">Google サインイン</string>
+    <string name="settings_sync_now">今すぐ同期</string>
+    <string name="settings_sign_out">サインアウト</string>
+    <string name="settings_display_contrast_title">キャブ表示 &amp; コントラスト</string>
+    <string name="settings_dynamic_color">Material You ダイナミックカラー</string>
+
+    <string name="widget_header_7d_rpm">DeadheadIQ · 7日RPM</string>
+    <string name="widget_floor_cpm_format">下限: $%1$.2f/mi CPM</string>
+    <string name="widget_log_fuel_button">+ 給油を記録</string>
 </resources>

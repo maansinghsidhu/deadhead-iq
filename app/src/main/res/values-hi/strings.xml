@@ -1,16 +1,115 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">DeadheadIQ</string>
-    <string name="widget_name">DeadheadIQ RPM गेauge</string>
+    <string name="widget_name">DeadheadIQ RPM गेज</string>
     <string name="shortcut_new_load_short">नया लोड</string>
-    <string name="shortcut_new_load_long">लोड RPM कैलकुलेटर</string>
-    <string name="shortcut_log_fuel_short">ईंधन दर्ज करें</string>
+    <string name="shortcut_new_load_long">नया लोड RPM कैलकुलेटर</string>
+    <string name="shortcut_log_fuel_short">ईंधन लॉग</string>
     <string name="shortcut_log_fuel_long">IFTA ईंधन स्टॉप लॉग करें</string>
-    <string name="nav_dispatch">डिस्पatch</string>
-    <string name="nav_ifta">IFTA</string>
+    <string name="nav_dispatch">डिस्पैच</string>
+    <string name="nav_ifta">IFTA कर</string>
     <string name="nav_loads">लोड्स</string>
-    <string name="nav_settings">ट्रक और Pro</string>
+    <string name="nav_settings">ट्रक &amp; प्रो</string>
     <string name="save_load_cta">लोड कोट सहेजें</string>
-    <string name="log_fuel_cta">ईंधन स्टॉप दर्ज करें</string>
-    <string name="export_csv_cta">CSV निर्यात करें</string>
+    <string name="log_fuel_cta">ईंधन स्टॉप लॉग करें</string>
+    <string name="export_csv_cta">CSV एक्सपोर्ट करें</string>
+
+    <string name="rpm_all_in_header">ऑल-इन RPM</string>
+    <string name="rpm_grade_badge_format">ग्रेड %1$s · %2$s</string>
+    <string name="rpm_net_profit_format">शुद्ध लाभ $%1$.0f</string>
+    <string name="rpm_break_even_format">ब्रेक-ईवन $%1$.2f/mi</string>
+    <string name="rpm_ask_broker_format">ब्रोकर से मांगें: $%1$.0f</string>
+    <string name="rpm_target_needle_format">लक्ष्य शुद्ध सुई: $%1$.2f/mi</string>
+
+    <string name="label_loaded_miles">लोडेड मील</string>
+    <string name="label_deadhead_miles">डेडहेड मील</string>
+    <string name="label_gross_pay">कुल भुगतान ($)</string>
+    <string name="label_lumper_tolls">लम्पर/टोल ($)</string>
+    <string name="title_deadhead_sensitivity">डेडहेड संवेदनशीलता</string>
+    <string name="label_origin">उत्पत्ति (Origin)</string>
+    <string name="label_destination">गंतव्य (Destination)</string>
+    <string name="label_truck_mpg">ट्रक MPG</string>
+    <string name="label_diesel_price">डीजल $/gal</string>
+    <string name="label_factor_pct" formatted="false">फैक्टरिंग %</string>
+    <string name="label_daily_fixed">दैनिक निश्चित खर्च ($)</string>
+    <string name="label_trip_days">ट्रिप के दिन</string>
+    <string name="cost_fuel">ईंधन</string>
+    <string name="cost_overhead">ओवरਹेड</string>
+    <string name="cost_factoring">फैक्टरिंग</string>
+    <string name="cost_loaded_rpm">लोडेड RPM</string>
+    <string name="ai_scanner_title_pro">Gemini 2.5 Flash रेट-कॉन &amp; रसीद स्कैनर</string>
+    <string name="ai_scanner_title_free">रेट-कॉन &amp; रसीद AI स्कैनर (प्रो)</string>
+    <string name="ai_scanning">स्कैन हो रहा है…</string>
+    <string name="ai_scan_pdf">PDF स्कैन करें</string>
+    <string name="ai_scan_photo">फोटो स्कैन करें</string>
+    <string name="share_summary_chooser">लोड सारांश साझा करें</string>
+    <string name="cd_share_summary">सारांश साझा करें</string>
+    <string name="action_share">साझा करें</string>
+
+    <string name="ifta_header_title">त्रैमासिक IFTA ईंधन &amp; मील बहीखाता</string>
+    <string name="ifta_quarter_pro_format">%1$s (प्रो)</string>
+    <string name="ifta_stat_total_miles">कुल मील</string>
+    <string name="ifta_stat_fuel_purchased">खरीदा गया ईंधन</string>
+    <string name="ifta_stat_net_spread">शुद्ध IFTA स्प्रेड</string>
+    <string name="ifta_export_pdf_pro">अकाउंटेंट PDF &amp; P&amp;L बंडल एक्सपोर्ट करें</string>
+    <string name="ifta_export_pdf_free">अकाउंटेंट IFTA &amp; P&amp;L PDF बंडल (प्रो)</string>
+    <string name="ifta_share_report_chooser">IFTA रिपोर्ट साझा करें</string>
+    <string name="ifta_empty_title">%1$s के लिए कोई राज्य माइलेज या ईंधन स्टॉप लॉग नहीं किया गया है।</string>
+    <string name="ifta_empty_subtitle">राज्य ओडोमीटर मील और डीजल गैलन दर्ज करने के लिए ईंधन स्टॉप लॉग टैप करें।</string>
+    <string name="ifta_state_spread_header">राज्य-दर-राज्य कर स्प्रेड</string>
+    <string name="ifta_recent_entries_header">हालिया ईंधन &amp; राज्य प्रविष्टियां (%1$d)</string>
+    <string name="ifta_status_owed">देय राशि</string>
+    <string name="ifta_status_credit">क्रेडिट</string>
+    <string name="ifta_default_station">डीजल स्टॉप</string>
+    <string name="cd_delete_fuel_stop">ईंधन स्टॉप हटाएं</string>
+    <string name="dialog_log_fuel_title">IFTA ईंधन &amp; राज्य मील लॉग करें</string>
+    <string name="dialog_log_fuel_state_label">राज्य (%1$s: $%2$.3f/gal)</string>
+    <string name="dialog_log_fuel_miles">राज्य मील</string>
+    <string name="dialog_log_fuel_gallons">गैलन</string>
+    <string name="dialog_log_fuel_price">$/गैलन</string>
+    <string name="dialog_log_fuel_station">ट्रक स्टॉप</string>
+    <string name="dialog_log_fuel_validation_error">सकारात्मक राज्य मील या ईंधन गैलन दर्ज करें।</string>
+    <string name="dialog_save_stop">स्टॉप सहेजें</string>
+    <string name="dialog_cancel">रद्द करें</string>
+
+    <string name="loads_rolling_rpm_title">रोलिंग 7-दिन ऑल-इन RPM</string>
+    <string name="loads_saved_count_format">%1$d सहेजे गए लोड</string>
+    <string name="loads_total_net_format">कुल शुद्ध: $%1$.0f</string>
+    <string name="loads_search_label">शहर, राज्य या ब्रोकर खोजें</string>
+    <string name="loads_lane_rankings_title">शीर्ष लेन लाभप्रदता रैंकिंग</string>
+    <string name="loads_unlock_pro">प्रो अनलॉक करें</string>
+    <string name="loads_empty_none">अभी तक कोई लोड कोट सहेजा नहीं गया है।</string>
+    <string name="loads_empty_filtered">कोई मेल खाता लोड नहीं मिला।</string>
+    <string name="loads_empty_hint">डिस्पैच टैब पर लोड की गणना करें और सेव लोड कोट टैप करें।</string>
+    <string name="loads_re_quote">पुन: कोट करें</string>
+    <string name="cd_delete_load_quote">लोड कोट हटाएं</string>
+    <string name="dialog_delete_load_title">लोड कोट हटाएं?</string>
+    <string name="dialog_delete_load_body">क्या आप इतिहास سے %1$s -> %2$s हटाना चाहते हैं?</string>
+    <string name="dialog_delete_confirm">हटाएं</string>
+    <string name="dialog_delete_keep">रखें</string>
+
+    <string name="pro_active_title">DeadheadIQ प्रो सक्रिय</string>
+    <string name="pro_upgrade_title">DeadheadIQ प्रो में अपग्रेड करें</string>
+    <string name="pro_upgrade_subtitle">Gemini 2.5 Flash रेट-कॉन &amp; ईंधन OCR, अकाउंटेंट IFTA PDF+CSV बंडल, बहु-वर्षीय लेन रैंकिंग, और Firestore मल्टी-डिफ़ाइस सिंक।</string>
+    <string name="settings_restore_purchases">खरीदारी पुनर्स्थापित करें</string>
+    <string name="settings_pro_preview">प्रो पूर्वावलोकन</string>
+    <string name="settings_best_value_format">%1$s ★ सर्वोत्तम मूल्य</string>
+    <string name="settings_manage">प्रबंधित करें</string>
+    <string name="settings_choose">चुें</string>
+    <string name="settings_truck_profile_title">ट्रक लागत प्रोफ़ाइल &amp; प्रीसेट</string>
+    <string name="settings_default_mpg">डिफ़ॉल्ट MPG</string>
+    <string name="settings_target_net_rpm">लक्ष्य शुद्ध $/mi</string>
+    <string name="settings_apply_rig_defaults">रिग डिफ़ॉल्ट लागू करें &amp; सहेजें</string>
+    <string name="settings_cloud_sync_title">वैकल्पिक मल्टी-डिफ़ाइस क्लाउड सिंक</string>
+    <string name="settings_signed_in_as">%1$s के रूप में साइन इन हैं</string>
+    <string name="settings_cloud_offline_desc" formatted="false">100% ऑफ़लाइन-प्रथम। लोड और IFTA स्टॉप सिंक करने के लिए Google से वैकल्पिक रूप से साइन इन करें।</string>
+    <string name="settings_google_sign_in">Google साइन-इन</string>
+    <string name="settings_sync_now">अभी सिंक करें</string>
+    <string name="settings_sign_out">साइन आउट</string>
+    <string name="settings_display_contrast_title">कैब डिस्प्ले &amp; कंट्रास्ट</string>
+    <string name="settings_dynamic_color">मटेरियल यू डायनेमिक कलर</string>
+
+    <string name="widget_header_7d_rpm">DeadheadIQ · 7d RPM</string>
+    <string name="widget_floor_cpm_format">फ्लोर: $%1$.2f/mi CPM</string>
+    <string name="widget_log_fuel_button">+ ईंधन स्टॉप लॉग करें</string>
 </resources>

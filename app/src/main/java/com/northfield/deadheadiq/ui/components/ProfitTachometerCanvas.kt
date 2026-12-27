@@ -37,8 +37,10 @@ import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.northfield.deadheadiq.R
 import com.northfield.deadheadiq.domain.LoadProfitGrade
 import com.northfield.deadheadiq.ui.theme.SafetyAmberGauge
 import java.util.Locale
@@ -119,7 +121,7 @@ private fun TachometerTopReadout(
     ) {
         Column(modifier = Modifier.weight(1f)) {
             Text(
-                text = "ALL-IN RPM",
+                text = stringResource(R.string.rpm_all_in_header),
                 style = MaterialTheme.typography.labelMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -141,12 +143,12 @@ private fun TachometerTopReadout(
                 horizontalAlignment = Alignment.End,
             ) {
                 Text(
-                    text = "GRADE ${profitGrade.badge} · ${profitGrade.summaryLabel}",
+                    text = stringResource(R.string.rpm_grade_badge_format, profitGrade.badge, profitGrade.summaryLabel),
                     style = MaterialTheme.typography.labelLarge,
                     color = gradeColor,
                 )
                 Text(
-                    text = String.format(Locale.US, "Net $%.0f", netProfit),
+                    text = stringResource(R.string.rpm_net_profit_format, netProfit),
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.onSurface,
@@ -235,12 +237,12 @@ private fun TachometerArcBox(
             modifier = Modifier.padding(bottom = 2.dp),
         ) {
             Text(
-                text = String.format(Locale.US, "Break-Even $%.2f/mi", breakEvenCpm),
+                text = stringResource(R.string.rpm_break_even_format, breakEvenCpm),
                 style = MaterialTheme.typography.labelLarge,
                 color = breakEvenColor,
             )
             Text(
-                text = String.format(Locale.US, "Ask Broker: $%.0f", counterOfferGross),
+                text = stringResource(R.string.rpm_ask_broker_format, counterOfferGross),
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.Bold,
                 color = MaterialTheme.colorScheme.primary,
@@ -349,7 +351,7 @@ private fun TargetRpmStepperRow(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Text(
-            text = String.format(Locale.US, "Target Net Needle: $%.2f/mi", targetNetRpm),
+            text = stringResource(R.string.rpm_target_needle_format, targetNetRpm),
             style = MaterialTheme.typography.labelLarge,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.weight(1f),

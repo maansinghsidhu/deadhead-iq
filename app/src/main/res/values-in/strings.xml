@@ -1,16 +1,115 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">DeadheadIQ</string>
-    <string name="widget_name">Pengukur RPM DeadheadIQ</string>
+    <string name="widget_name">DeadheadIQ RPM Pengukur</string>
     <string name="shortcut_new_load_short">Muatan Baru</string>
-    <string name="shortcut_new_load_long">Kalkulator RPM Muatan</string>
+    <string name="shortcut_new_load_long">Hitung RPM Muatan Baru</string>
     <string name="shortcut_log_fuel_short">Catat BBM</string>
-    <string name="shortcut_log_fuel_long">Catat Perhentian IFTA</string>
+    <string name="shortcut_log_fuel_long">Catat Pemberhentian BBM IFTA</string>
     <string name="nav_dispatch">Pengiriman</string>
-    <string name="nav_ifta">IFTA</string>
+    <string name="nav_ifta">Pajak IFTA</string>
     <string name="nav_loads">Muatan</string>
     <string name="nav_settings">Truk &amp; Pro</string>
-    <string name="save_load_cta">Simpan Penawaran Muatan</string>
-    <string name="log_fuel_cta">Catat Perhentian BBM</string>
+    <string name="save_load_cta">Simpan Kuotasi Muatan</string>
+    <string name="log_fuel_cta">Catat Pemberhentian BBM</string>
     <string name="export_csv_cta">Ekspor CSV</string>
+
+    <string name="rpm_all_in_header">RPM ALL-IN</string>
+    <string name="rpm_grade_badge_format">TINGKAT %1$s · %2$s</string>
+    <string name="rpm_net_profit_format">Bersih $%1$.0f</string>
+    <string name="rpm_break_even_format">Titik Impas $%1$.2f/mi</string>
+    <string name="rpm_ask_broker_format">Minta Broker: $%1$.0f</string>
+    <string name="rpm_target_needle_format">Jarum Target Bersih: $%1$.2f/mi</string>
+
+    <string name="label_loaded_miles">Mil Bermuatan</string>
+    <string name="label_deadhead_miles">Mil Kosong (Deadhead)</string>
+    <string name="label_gross_pay">Gaji Kotor ($)</string>
+    <string name="label_lumper_tolls">Bongkar Muat/Tol ($)</string>
+    <string name="title_deadhead_sensitivity">Sensitivitas Deadhead</string>
+    <string name="label_origin">Asal</string>
+    <string name="label_destination">Tujuan</string>
+    <string name="label_truck_mpg">MPG Truk</string>
+    <string name="label_diesel_price">Harga Solar $/gal</string>
+    <string name="label_factor_pct" formatted="false">Anjak Piutang %</string>
+    <string name="label_daily_fixed">Tetap Harian ($)</string>
+    <string name="label_trip_days">Hari Perjalanan</string>
+    <string name="cost_fuel">BBM</string>
+    <string name="cost_overhead">Overhead</string>
+    <string name="cost_factoring">Anjak Piutang</string>
+    <string name="cost_loaded_rpm">RPM Bermuatan</string>
+    <string name="ai_scanner_title_pro">Pindai Konfirmasi Tarif &amp; Resi Gemini 2.5 Flash</string>
+    <string name="ai_scanner_title_free">Pemindai AI Tarif &amp; Resi (Pro)</string>
+    <string name="ai_scanning">Memindai…</string>
+    <string name="ai_scan_pdf">Pindai PDF</string>
+    <string name="ai_scan_photo">Pindai Foto</string>
+    <string name="share_summary_chooser">Bagikan Ringkasan Muatan</string>
+    <string name="cd_share_summary">Bagikan ringkasan</string>
+    <string name="action_share">Bagikan</string>
+
+    <string name="ifta_header_title">Buku Besar BBM &amp; Mil Kuartalan IFTA</string>
+    <string name="ifta_quarter_pro_format">%1$s (Pro)</string>
+    <string name="ifta_stat_total_miles">Total Mil</string>
+    <string name="ifta_stat_fuel_purchased">BBM Dibeli</string>
+    <string name="ifta_stat_net_spread">Selisih Bersih IFTA</string>
+    <string name="ifta_export_pdf_pro">Ekspor Bundel PDF Akuntan &amp; Laba Rugi</string>
+    <string name="ifta_export_pdf_free">Bundel PDF Akuntan IFTA &amp; Laba Rugi (Pro)</string>
+    <string name="ifta_share_report_chooser">Bagikan Laporan IFTA</string>
+    <string name="ifta_empty_title">Belum ada mil negara bagian atau pemberhentian BBM yang dicatat untuk %1$s.</string>
+    <string name="ifta_empty_subtitle">Ketuk Catat Pemberhentian BBM untuk merekam mil odometer negara bagian dan galon solar.</string>
+    <string name="ifta_state_spread_header">Selisih Pajak Per Negara Bagian</string>
+    <string name="ifta_recent_entries_header">Entri BBM &amp; Negara Bagian Terbaru (%1$d)</string>
+    <string name="ifta_status_owed">Terhutang</string>
+    <string name="ifta_status_credit">Kredit</string>
+    <string name="ifta_default_station">Pemberhentian Solar</string>
+    <string name="cd_delete_fuel_stop">Hapus pemberhentian BBM</string>
+    <string name="dialog_log_fuel_title">Catat BBM IFTA &amp; Mil Negara Bagian</string>
+    <string name="dialog_log_fuel_state_label">Negara Bagian (%1$s: $%2$.3f/gal)</string>
+    <string name="dialog_log_fuel_miles">Mil Negara Bagian</string>
+    <string name="dialog_log_fuel_gallons">Galon</string>
+    <string name="dialog_log_fuel_price">$/Galon</string>
+    <string name="dialog_log_fuel_station">Pemberhentian Truk</string>
+    <string name="dialog_log_fuel_validation_error">Masukkan mil negara bagian atau galon BBM yang positif.</string>
+    <string name="dialog_save_stop">Simpan Pemberhentian</string>
+    <string name="dialog_cancel">Batal</string>
+
+    <string name="loads_rolling_rpm_title">RPM All-In Bergulir 7 Hari</string>
+    <string name="loads_saved_count_format">%1$d Muatan Disimpan</string>
+    <string name="loads_total_net_format">Total Bersih: $%1$.0f</string>
+    <string name="loads_search_label">Cari kota, negara bagian, atau broker</string>
+    <string name="loads_lane_rankings_title">Peringkat Profitabilitas Jalur Teratas</string>
+    <string name="loads_unlock_pro">Buka Kunci Pro</string>
+    <string name="loads_empty_none">Belum ada kuotasi muatan yang disimpan.</string>
+    <string name="loads_empty_filtered">Tidak ada muatan yang cocok ditemukan.</string>
+    <string name="loads_empty_hint">Hitung muatan di tab Pengiriman dan ketuk Simpan Kuotasi Muatan.</string>
+    <string name="loads_re_quote">Kuotasi Ulang</string>
+    <string name="cd_delete_load_quote">Hapus kuotasi muatan</string>
+    <string name="dialog_delete_load_title">Hapus Kuotasi Muatan?</string>
+    <string name="dialog_delete_load_body">Hapus %1$s -> %2$s dari riwayat lokal Anda?</string>
+    <string name="dialog_delete_confirm">Hapus</string>
+    <string name="dialog_delete_keep">Simpan</string>
+
+    <string name="pro_active_title">DeadheadIQ Pro Aktif</string>
+    <string name="pro_upgrade_title">Mutakhirkan ke DeadheadIQ Pro</string>
+    <string name="pro_upgrade_subtitle">OCR tarif &amp; BBM Gemini 2.5 Flash, bundel PDF+CSV IFTA akuntan, peringkat jalur multi-tahun, dan sinkronisasi awan Firestore.</string>
+    <string name="settings_restore_purchases">Pulihkan Pembelian</string>
+    <string name="settings_pro_preview">Pratinjau Pro</string>
+    <string name="settings_best_value_format">%1$s ★ Nilai Terbaik</string>
+    <string name="settings_manage">Kelola</string>
+    <string name="settings_choose">Pilih</string>
+    <string name="settings_truck_profile_title">Profil Biaya Truk &amp; Preset</string>
+    <string name="settings_default_mpg">MPG Default</string>
+    <string name="settings_target_net_rpm">Target Bersih $/mi</string>
+    <string name="settings_apply_rig_defaults">Terapkan &amp; Simpan Default Rig</string>
+    <string name="settings_cloud_sync_title">Sinkronisasi Awan Multi-Perangkat Opsional</string>
+    <string name="settings_signed_in_as">Masuk sebagai %1$s</string>
+    <string name="settings_cloud_offline_desc" formatted="false">100% utamakan offline. Masuk secara opsional dengan Google untuk menyinkronkan muatan dan pemberhentian IFTA.</string>
+    <string name="settings_google_sign_in">Masuk dengan Google</string>
+    <string name="settings_sync_now">Sinkronkan Sekarang</string>
+    <string name="settings_sign_out">Keluar</string>
+    <string name="settings_display_contrast_title">Tampilan &amp; Kontras Kabin</string>
+    <string name="settings_dynamic_color">Warna Dinamis Material You</string>
+
+    <string name="widget_header_7d_rpm">DeadheadIQ · RPM 7h</string>
+    <string name="widget_floor_cpm_format">Batas Bawah: $%1$.2f/mi CPM</string>
+    <string name="widget_log_fuel_button">+ Catat Pemberhentian BBM</string>
 </resources>
