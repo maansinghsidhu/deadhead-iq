@@ -32,7 +32,7 @@ appId: com.northfield.deadheadiq
     visible:
       id: "export_status_banner"
     timeout: 10000
-- assertVisible: ".*CSV ready.*"
+- assertVisible: ".*Exported deadheadiq-ifta.*csv.*"
 - tapOn:
     id: "nav_settings"
 - scrollUntilVisible:
@@ -51,8 +51,6 @@ appId: com.northfield.deadheadiq
 - tapOn:
     id: "export_ifta_pdf_button"
 - extendedWaitUntil:
-    visible:
-      id: "export_status_banner"
+    visible: ".*Exported Accountant PDF.*"
     timeout: 10000
-- assertVisible: ".*PDF ready.*"
 - takeScreenshot: "03-export-quarterly-ifta-csv"
