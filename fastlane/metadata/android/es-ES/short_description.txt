@@ -1,0 +1,1 @@
+Calcula tu RPM real incluyendo vacíos. 100% offline, sin inicio de sesión.

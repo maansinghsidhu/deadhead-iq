@@ -1,0 +1,1 @@
+Rilis awal: Kalkulator RPM All-In, takometer laba, buku besar IFTA offline, widget beranda, dan pemindai Gemini 2.5 Flash.

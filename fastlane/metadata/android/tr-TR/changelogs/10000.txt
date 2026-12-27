@@ -1,0 +1,1 @@
+İlk sürüm: Gerçek Her Şey Dahil RPM hesaplayıcı, kâr takometresi, çevrimdışı IFTA defteri ve Gemini 2.5 Flash tarayıcı.

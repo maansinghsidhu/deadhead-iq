@@ -1,0 +1,1 @@
+Lanzamiento inicial: Calculadora RPM todo en uno, tacómetro de ganancias, libro IFTA y escáner Gemini 2.5 Flash.

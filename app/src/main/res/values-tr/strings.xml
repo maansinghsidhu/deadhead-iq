@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">DeadheadIQ</string>
+    <string name="widget_name">DeadheadIQ RPM Göstergesi</string>
+    <string name="shortcut_new_load_short">Yeni Yük</string>
+    <string name="shortcut_new_load_long">Yük RPM Hesaplayıcı</string>
+    <string name="shortcut_log_fuel_short">Yakıt Kaydet</string>
+    <string name="shortcut_log_fuel_long">IFTA Yakıt Durağı Kaydet</string>
+    <string name="nav_dispatch">Sevk</string>
+    <string name="nav_ifta">IFTA</string>
+    <string name="nav_loads">Yükler</string>
+    <string name="nav_settings">Kamyon &amp; Pro</string>
+    <string name="save_load_cta">Yük Teklifini Kaydet</string>
+    <string name="log_fuel_cta">Yakıt Durağını Kaydet</string>
+    <string name="export_csv_cta">CSV Dışa Aktar</string>
+</resources>

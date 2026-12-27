@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">DeadheadIQ</string>
+    <string name="widget_name">DeadheadIQ RPM 仪表盘</string>
+    <string name="shortcut_new_load_short">新建货源</string>
+    <string name="shortcut_new_load_long">货源每英里运费计算器</string>
+    <string name="shortcut_log_fuel_short">记录燃油</string>
+    <string name="shortcut_log_fuel_long">记录 IFTA 加油站</string>
+    <string name="nav_dispatch">调度台</string>
+    <string name="nav_ifta">IFTA 燃油税</string>
+    <string name="nav_loads">货源记录</string>
+    <string name="nav_settings">卡车与 Pro</string>
+    <string name="save_load_cta">保存货源报价</string>
+    <string name="log_fuel_cta">记录加油站</string>
+    <string name="export_csv_cta">导出 CSV</string>
+</resources>

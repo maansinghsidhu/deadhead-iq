@@ -1,0 +1,75 @@
+package com.northfield.deadheadiq.domain
+
+object IftaTaxRates {
+    val jurisdictions: List<IftaStateJurisdiction> = listOf(
+        IftaStateJurisdiction("AL", "Alabama", 0.30),
+        IftaStateJurisdiction("AZ", "Arizona", 0.26),
+        IftaStateJurisdiction("AR", "Arkansas", 0.288),
+        IftaStateJurisdiction("CA", "California", 0.996),
+        IftaStateJurisdiction("CO", "Colorado", 0.285),
+        IftaStateJurisdiction("CT", "Connecticut", 0.489),
+        IftaStateJurisdiction("DE", "Delaware", 0.22),
+        IftaStateJurisdiction("FL", "Florida", 0.3887),
+        IftaStateJurisdiction("GA", "Georgia", 0.362),
+        IftaStateJurisdiction("ID", "Idaho", 0.32),
+        IftaStateJurisdiction("IL", "Illinois", 0.751),
+        IftaStateJurisdiction("IN", "Indiana", 0.59),
+        IftaStateJurisdiction("IA", "Iowa", 0.325),
+        IftaStateJurisdiction("KS", "Kansas", 0.26),
+        IftaStateJurisdiction("KY", "Kentucky", 0.266),
+        IftaStateJurisdiction("LA", "Louisiana", 0.20),
+        IftaStateJurisdiction("ME", "Maine", 0.312),
+        IftaStateJurisdiction("MD", "Maryland", 0.4685),
+        IftaStateJurisdiction("MA", "Massachusetts", 0.24),
+        IftaStateJurisdiction("MI", "Michigan", 0.502),
+        IftaStateJurisdiction("MN", "Minnesota", 0.285),
+        IftaStateJurisdiction("MS", "Mississippi", 0.18),
+        IftaStateJurisdiction("MO", "Missouri", 0.27),
+        IftaStateJurisdiction("MT", "Montana", 0.2975),
+        IftaStateJurisdiction("NE", "Nebraska", 0.296),
+        IftaStateJurisdiction("NV", "Nevada", 0.27),
+        IftaStateJurisdiction("NH", "New Hampshire", 0.222),
+        IftaStateJurisdiction("NJ", "New Jersey", 0.519),
+        IftaStateJurisdiction("NM", "New Mexico", 0.21),
+        IftaStateJurisdiction("NY", "New York", 0.3895),
+        IftaStateJurisdiction("NC", "North Carolina", 0.404),
+        IftaStateJurisdiction("ND", "North Dakota", 0.23),
+        IftaStateJurisdiction("OH", "Ohio", 0.47),
+        IftaStateJurisdiction("OK", "Oklahoma", 0.19),
+        IftaStateJurisdiction("OR", "Oregon", 0.00),
+        IftaStateJurisdiction("PA", "Pennsylvania", 0.741),
+        IftaStateJurisdiction("RI", "Rhode Island", 0.37),
+        IftaStateJurisdiction("SC", "South Carolina", 0.28),
+        IftaStateJurisdiction("SD", "South Dakota", 0.28),
+        IftaStateJurisdiction("TN", "Tennessee", 0.27),
+        IftaStateJurisdiction("TX", "Texas", 0.20),
+        IftaStateJurisdiction("UT", "Utah", 0.365),
+        IftaStateJurisdiction("VT", "Vermont", 0.31),
+        IftaStateJurisdiction("VA", "Virginia", 0.318),
+        IftaStateJurisdiction("WA", "Washington", 0.494),
+        IftaStateJurisdiction("WV", "West Virginia", 0.357),
+        IftaStateJurisdiction("WI", "Wisconsin", 0.309),
+        IftaStateJurisdiction("WY", "Wyoming", 0.24),
+        IftaStateJurisdiction("AB", "Alberta (CA)", 0.492),
+        IftaStateJurisdiction("BC", "British Columbia (CA)", 0.568),
+        IftaStateJurisdiction("MB", "Manitoba (CA)", 0.530),
+        IftaStateJurisdiction("NB", "New Brunswick (CA)", 0.587),
+        IftaStateJurisdiction("NL", "Newfoundland (CA)", 0.625),
+        IftaStateJurisdiction("NS", "Nova Scotia (CA)", 0.583),
+        IftaStateJurisdiction("ON", "Ontario (CA)", 0.341),
+        IftaStateJurisdiction("PE", "Prince Edward Island (CA)", 0.764),
+        IftaStateJurisdiction("QC", "Quebec (CA)", 0.765),
+        IftaStateJurisdiction("SK", "Saskatchewan (CA)", 0.568),
+    )
+
+    private val byCode = jurisdictions.associateBy { it.code.uppercase() }
+
+    fun findByCode(code: String): IftaStateJurisdiction {
+        val normalized = code.trim().uppercase()
+        return byCode[normalized] ?: IftaStateJurisdiction(
+            code = normalized.ifEmpty { "TX" },
+            name = normalized.ifEmpty { "Texas" },
+            dieselTaxRatePerGallon = 0.20,
+        )
+    }
+}

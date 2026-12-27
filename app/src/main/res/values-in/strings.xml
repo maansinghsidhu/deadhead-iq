@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">DeadheadIQ</string>
+    <string name="widget_name">Pengukur RPM DeadheadIQ</string>
+    <string name="shortcut_new_load_short">Muatan Baru</string>
+    <string name="shortcut_new_load_long">Kalkulator RPM Muatan</string>
+    <string name="shortcut_log_fuel_short">Catat BBM</string>
+    <string name="shortcut_log_fuel_long">Catat Perhentian IFTA</string>
+    <string name="nav_dispatch">Pengiriman</string>
+    <string name="nav_ifta">IFTA</string>
+    <string name="nav_loads">Muatan</string>
+    <string name="nav_settings">Truk &amp; Pro</string>
+    <string name="save_load_cta">Simpan Penawaran Muatan</string>
+    <string name="log_fuel_cta">Catat Perhentian BBM</string>
+    <string name="export_csv_cta">Ekspor CSV</string>
+</resources>

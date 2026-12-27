@@ -1,0 +1,1 @@
+Version initiale : Calculateur RPM, tachymètre de profit, registre IFTA hors-ligne et scanner Gemini 2.5 Flash.

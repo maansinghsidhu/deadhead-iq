@@ -1,0 +1,13 @@
+Stop guessing your profit margin on empty return miles. DeadheadIQ is the ultimate high-precision Rate Per Mile (RPM) and fuel tax calculator engineered specifically for independent owner-operators, hotshot drivers, and trucking dispatchers.
+
+KEY FEATURES:
+- True All-In RPM Engine: Computes real net profit per mile factoring deadhead miles, loaded miles, diesel price, MPG, fixed daily overhead, factoring fees, and lumpers.
+- Split-Arc Profit Tachometer: Visualizes Break-Even CPM vs. Offered RPM with an interactive broker counter-offer solver.
+- Offline IFTA State Fuel Ledger: Track state-by-state mileage and fuel purchases instantly without cloud dependency.
+- Home Screen Glance Widget: Live 7-day rolling RPM and break-even floor at a glance.
+- Zero Login Wall & 100% Offline: Works instantly in remote cab areas with no mandatory sign-up.
+
+PRO FEATURES:
+- Gemini 2.5 Flash Multimodal Scanner: Instantly parses rate confirmation PDFs and diesel receipts into structured load records.
+- Cloud Backup & Multi-Device Sync: Secure backup across cab tablets and phones via Firebase.
+- Accountant-Ready Export: Generate branded PDF + CSV bundles for quarterly IFTA and P&L reporting.

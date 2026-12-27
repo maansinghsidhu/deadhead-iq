@@ -1,0 +1,11 @@
+Berhenti menebak margin keuntungan Anda pada mil kosong. DeadheadIQ adalah kalkulator Tarif per Mil (RPM) dan pajak bahan bakar utama untuk pengemudi truk independen.
+
+FITUR UTAMA:
+- Mesin RPM All-In Sejati: Menghitung laba bersih aktual per mil dengan memperhitungkan mil kosong, mil muatan, harga solar, dan biaya overhead tetap.
+- Takometer Laba Split-Arc: Visualisasikan CPM Titik Impas vs RPM yang Ditawarkan dengan pemecah tawaran balik broker.
+- Buku Besar BBM IFTA Offline: Lacak jarak tempuh dan pembelian bahan bakar per negara bagian tanpa internet.
+- Widget Beranda: RPM bergulir 7 hari dan batas impas dalam sekilas.
+
+FITUR PRO:
+- Pemindai Gemini 2.5 Flash: Mengubah PDF konfirmasi tarif dan struk BBM menjadi entri terstruktur.
+- Sinkronisasi Cloud & Bundel PDF+CSV siap akuntan.
