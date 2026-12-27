@@ -104,6 +104,12 @@ android {
         unitTests {
             isIncludeAndroidResources = true
             isReturnDefaultValues = true
+            all {
+                it.systemProperty(
+                    "robolectric.dependency.repo.url",
+                    "https://maven-central.storage-download.googleapis.com/maven2",
+                )
+            }
         }
     }
 
@@ -134,12 +140,11 @@ spotless {
                 "ktlint_standard_no-wildcard-imports" to "disabled",
                 "ktlint_standard_import-ordering" to "disabled",
                 "ktlint_standard_function-signature" to "disabled",
+                "ktlint_standard_class-signature" to "disabled",
+                "ktlint_standard_function-expression-body" to "disabled",
                 "ktlint_standard_argument-list-wrapping" to "disabled",
-                "ktlint_standard_multiline-expression-wrapping" to "disabled",
                 "ktlint_standard_parameter-list-wrapping" to "disabled",
-                "ktlint_standard_wrapping" to "disabled",
-                "ktlint_standard_trailing-comma-on-call-site" to "disabled",
-                "ktlint_standard_trailing-comma-on-declaration-site" to "disabled",
+                "ktlint_standard_multiline-expression-wrapping" to "disabled",
                 "ktlint_standard_chain-method-continuation" to "disabled",
                 "ktlint_standard_max-line-length" to "disabled",
                 "max_line_length" to "130",
