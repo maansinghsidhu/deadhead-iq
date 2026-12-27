@@ -263,10 +263,25 @@ private fun TruckCostProfileCard(
                 DecimalField(dieselText, { dieselText = it }, stringResource(R.string.label_diesel_price), Modifier.weight(1f))
             }
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                DecimalField(overheadText, { overheadText = it }, stringResource(R.string.label_daily_fixed), Modifier.weight(1f))
-                DecimalField(factoringText, { factoringText = it }, stringResource(R.string.label_factor_pct), Modifier.weight(1f))
+                DecimalField(
+                    value = overheadText,
+                    onValueChange = { overheadText = it },
+                    label = stringResource(R.string.label_daily_fixed),
+                    modifier = Modifier.weight(1f),
+                )
+                DecimalField(
+                    value = factoringText,
+                    onValueChange = { factoringText = it },
+                    label = stringResource(R.string.label_factor_pct),
+                    modifier = Modifier.weight(1f),
+                )
             }
-            DecimalField(targetRpmText, { targetRpmText = it }, stringResource(R.string.settings_target_net_rpm), Modifier.fillMaxWidth())
+            DecimalField(
+                value = targetRpmText,
+                onValueChange = { targetRpmText = it },
+                label = stringResource(R.string.settings_target_net_rpm),
+                modifier = Modifier.fillMaxWidth(),
+            )
             Button(
                 onClick = {
                     onSaveTruckProfile(

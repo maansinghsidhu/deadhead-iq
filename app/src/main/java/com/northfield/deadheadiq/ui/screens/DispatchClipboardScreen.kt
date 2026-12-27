@@ -308,7 +308,12 @@ private fun CostBreakdownStrip(result: LoadCalculationResult) {
             CostCell(stringResource(R.string.cost_fuel), result.fuelCost, modifier = Modifier.weight(1f))
             CostCell(stringResource(R.string.cost_overhead), result.overheadCost, modifier = Modifier.weight(1f))
             CostCell(stringResource(R.string.cost_factoring), result.factoringFee, modifier = Modifier.weight(1f))
-            CostCell(stringResource(R.string.cost_loaded_rpm), result.loadedOnlyRpm, modifier = Modifier.weight(1f), isRate = true)
+            CostCell(
+                label = stringResource(R.string.cost_loaded_rpm),
+                amount = result.loadedOnlyRpm,
+                modifier = Modifier.weight(1f),
+                isRate = true,
+            )
         }
     }
 }

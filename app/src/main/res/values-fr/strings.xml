@@ -55,21 +55,21 @@
     <string name="ifta_export_pdf_free">Pack PDF Comptable IFTA &amp; P&amp;L (Pro)</string>
     <string name="ifta_share_report_chooser">Partager le Rapport IFTA</string>
     <string name="ifta_empty_title">Aucun kilométrage par état ni arrêt de carburant enregistré pour %1$s.</string>
-    <string name="ifta_empty_subtitle">Appuyez sur Enregistrer Arrêt pour consigner l\\'odomètre et les gallons de diesel.</string>
+    <string name="ifta_empty_subtitle">Appuyez sur Enregistrer Arrêt pour consigner l\'odomètre et les gallons de diesel.</string>
     <string name="ifta_state_spread_header">Bilan Fiscal par État</string>
     <string name="ifta_recent_entries_header">Entrées Récentes de Carburant &amp; État (%1$d)</string>
     <string name="ifta_status_owed">Dû</string>
     <string name="ifta_status_credit">Crédit</string>
     <string name="ifta_default_station">Station Diesel</string>
-    <string name="cd_delete_fuel_stop">Supprimer l\\'arrêt de carburant</string>
+    <string name="cd_delete_fuel_stop">Supprimer l\'arrêt de carburant</string>
     <string name="dialog_log_fuel_title">Enregistrer Carburant &amp; Miles IFTA</string>
     <string name="dialog_log_fuel_state_label">État (%1$s: $%2$.3f/gal)</string>
-    <string name="dialog_log_fuel_miles">Miles dans l\\'État</string>
+    <string name="dialog_log_fuel_miles">Miles dans l\'État</string>
     <string name="dialog_log_fuel_gallons">Gallons</string>
     <string name="dialog_log_fuel_price">$/Gallon</string>
     <string name="dialog_log_fuel_station">Station Routière</string>
-    <string name="dialog_log_fuel_validation_error">Entrez des miles d\\'état ou des gallons valides.</string>
-    <string name="dialog_save_stop">Enregistrer l\\'Arrêt</string>
+    <string name="dialog_log_fuel_validation_error">Entrez des miles d\'état ou des gallons valides.</string>
+    <string name="dialog_save_stop">Enregistrer l\'Arrêt</string>
     <string name="dialog_cancel">Annuler</string>
 
     <string name="loads_rolling_rpm_title">RPM Tout Compris (7 Jours Glissants)</string>
@@ -80,7 +80,7 @@
     <string name="loads_unlock_pro">Débloquer Pro</string>
     <string name="loads_empty_none">Aucun devis de fret enregistré.</string>
     <string name="loads_empty_filtered">Aucun fret correspondant trouvé.</string>
-    <string name="loads_empty_hint">Calculez un fret dans l\\'onglet Affrètement et appuyez sur Enregistrer Devis.</string>
+    <string name="loads_empty_hint">Calculez un fret dans l\'onglet Affrètement et appuyez sur Enregistrer Devis.</string>
     <string name="loads_re_quote">Recoter</string>
     <string name="cd_delete_load_quote">Supprimer le devis de fret</string>
     <string name="dialog_delete_load_title">Supprimer le Devis de Fret ?</string>
